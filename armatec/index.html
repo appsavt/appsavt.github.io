@@ -97,6 +97,17 @@ svg.diag .barra{fill:var(--text)}
 svg.diag .barra2{fill:var(--accent)}
 svg.diag .tou{fill:var(--accent);fill-opacity:.35}
 svg.diag.gran text{font-size:22px}
+.galeria{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.galeria figure{flex:0 0 auto;width:180px;margin:0;scroll-snap-align:start}
+.galeria img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--vora);background:var(--sup)}
+.galeria figcaption{font-size:13px;color:var(--sec);text-align:center;margin-top:6px}
+.pistes{font-size:13px;color:var(--sec);margin:4px 0 0}
+details.faq{border-top:1px solid var(--vora);padding:10px 0}
+details.faq:first-of-type{border-top:0;padding-top:0}
+details.faq summary{cursor:pointer;font-weight:600}
+details.faq p{margin:8px 0 0}
+ul.carac{margin:0;padding-left:20px}
+ul.carac li{margin:4px 0}
 svg.diag.gran .eti{font-size:17px}
 svg.diag.gran .sec{font-size:19px}
 svg.diag.gran .idx{font-size:15px}
@@ -114,6 +125,10 @@ svg.diag.gran .idx{font-size:15px}
 <p>Prontuari de formigó armat a la butxaca: catàleg de barres d'acer, àrees i separacions, recobriments i ancoratges segons el Código Estructural, i calculadores per a l'obra. Cada resultat mostra la fórmula, les dades i la referència normativa (article, taula i pàgina del BOE).</p>
 <a class="boto" href="https://apps.apple.com/app/id6839388531">Descarrega-la a l'App Store</a> <span class="proxim">Android: pròximament a Google Play</span><details class="tester"><summary>Vull ser tester</summary><div class="passos"><p>ArmaTec encara està en proves. Si tens un mòbil Android, la pots provar abans que ningú:</p><ol><li>Entra al <a href="https://groups.google.com/g/armatec">grup de testers</a> (armatec@googlegroups.com) i prem «Unir-me al grup». Fes servir el mateix compte de Google que tens al mòbil.</li><li>Des del mòbil, <a href="https://play.google.com/apps/testing/com.alviltol.armatec">accepta la invitació a la prova</a>.</li><li>Instal·la ArmaTec des de <a href="https://play.google.com/store/apps/details?id=com.alviltol.armatec">Google Play</a>. Si encara no la veus, espera uns minuts i torna-ho a provar.</li><li>Explica'ns què en penses a <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a>. Gràcies per ajudar-nos!</li></ol><p class="nota">Ara mateix Google està revisant la prova. Si algun enllaç encara no funciona, torna-ho a provar d'aquí a uns dies.</p></div></details>
 </div>
+
+<h2>Captures</h2>
+<div class="galeria"><figure><img src="img/captures/ca/01_home.jpg" width="300" height="652" loading="lazy" alt="Captura d'ArmaTec: Menú principal"><figcaption>Menú principal</figcaption></figure><figure><img src="img/captures/ca/02_rebars.jpg" width="300" height="652" loading="lazy" alt="Captura d'ArmaTec: Barres d'acer"><figcaption>Barres d'acer</figcaption></figure><figure><img src="img/captures/ca/03_covers.jpg" width="300" height="652" loading="lazy" alt="Captura d'ArmaTec: Recobriments"><figcaption>Recobriments</figcaption></figure><figure><img src="img/captures/ca/04_official_tables.jpg" width="300" height="652" loading="lazy" alt="Captura d'ArmaTec: Taules oficials"><figcaption>Taules oficials</figcaption></figure><figure><img src="img/captures/ca/05_anchorage.jpg" width="300" height="652" loading="lazy" alt="Captura d'ArmaTec: Ancoratges i solapaments"><figcaption>Ancoratges i solapaments</figcaption></figure><figure><img src="img/captures/ca/06_bar_layout.jpg" width="300" height="652" loading="lazy" alt="Captura d'ArmaTec: Distribució de barres"><figcaption>Distribució de barres</figcaption></figure><figure><img src="img/captures/ca/07_calculators.jpg" width="300" height="652" loading="lazy" alt="Captura d'ArmaTec: Calculadores"><figcaption>Calculadores</figcaption></figure><figure><img src="img/captures/ca/08_search.jpg" width="300" height="652" loading="lazy" alt="Captura d'ArmaTec: Cercador"><figcaption>Cercador</figcaption></figure></div>
+<p class="pistes">Llisca per veure-les totes.</p>
 
 <h2>Barres d'acer</h2>
 <div class="card">
@@ -193,6 +208,36 @@ svg.diag.gran .idx{font-size:15px}
 </svg></figure></div>
 </div>
 
+<div class="card">
+<div class="exemple"><b>Equivalència de barres</b>4 Ø16 → Ø12: calen <b>8 Ø12</b> (904,78 mm², +12,50 %). Les barres alternatives s'arrodoneixen cap amunt: l'àrea mai no queda per sota de la inicial.
+<figure class="figdiag"><svg class="diag gran" viewBox="0 0 640 351" role="img" aria-label="Quatre barres Ø16 i vuit barres Ø12 dibuixades a la mateixa escala, amb el signe menor o igual entre els dos grups.">
+<text class="eti" x="8" y="20">EQUIVALÈNCIA A ESCALA</text>
+<circle class="barra2" cx="115.5" cy="117.5" r="28.8"/>
+<circle class="barra2" cx="199.0" cy="117.5" r="28.8"/>
+<circle class="barra2" cx="115.5" cy="201.0" r="28.8"/>
+<circle class="barra2" cx="199.0" cy="201.0" r="28.8"/>
+<circle class="barra2" cx="393.4" cy="90.2" r="21.6"/>
+<circle class="barra2" cx="462.6" cy="90.2" r="21.6"/>
+<circle class="barra2" cx="531.7" cy="90.2" r="21.6"/>
+<circle class="barra2" cx="393.4" cy="159.3" r="21.6"/>
+<circle class="barra2" cx="462.6" cy="159.3" r="21.6"/>
+<circle class="barra2" cx="531.7" cy="159.3" r="21.6"/>
+<circle class="barra2" cx="393.4" cy="228.4" r="21.6"/>
+<circle class="barra2" cx="462.6" cy="228.4" r="21.6"/>
+<polyline class="acc" points="328.6,133.4 271.0,152.4 328.6,171.4" style="fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/>
+<line class="acc" x1="271.0" y1="185.2" x2="328.6" y2="185.2" style="stroke-width:6;stroke-linecap:round"/>
+<text x="157.3" y="314.6" text-anchor="middle">4 Ø16</text>
+<text class="sec" x="157.3" y="340.6" text-anchor="middle">804,25 mm²</text>
+<text x="462.6" y="314.6" text-anchor="middle">8 Ø12</text>
+<text class="sec" x="462.6" y="340.6" text-anchor="middle">904,78 mm²</text>
+</svg></figure></div>
+<div class="exemple"><b>Pes d'armadures</b>20 Ø16 de 6 m i 30 Ø8 de 2,5 m:
+<div class="xifres"><div><small>Ø16 · 120,00 m</small><span>189,40 kg</span></div><div><small>Ø8 · 75,00 m</small><span>29,59 kg</span></div><div class="destacat"><small>Total · 195,00 m</small><span>218,99 kg</span></div></div>
+<p class="nota">Pes teòric amb una densitat de 7.850 kg/m³. Les línies s'agrupen per diàmetre.</p></div>
+<div class="exemple"><b>Àrea per metre</b>Qualsevol separació, no només les de la taula. Ø10 cada 12,5 cm:
+<div class="xifres"><div><small>Àrea per metre</small><span>6,28 cm²/m</span></div><div class="destacat"><small>Barres per metre</small><span>8,00</span></div></div></div>
+</div>
+
 <h2>Taules oficials, cercador i PDF</h2>
 <div class="card">
 <p>Les taules del Código Estructural es poden consultar tal com figuren al BOE, amb la fila del resultat ressaltada. El cercador troba diàmetres (Ø12), classes (XC3), taules (44.3) i conceptes (solapament, separadors…). Cada càlcul es pot <b>exportar en PDF</b> amb les dades, les fórmules, les referències i, quan n'hi ha, el dibuix a escala, per desar-lo o compartir-lo.</p>
@@ -202,6 +247,15 @@ svg.diag.gran .idx{font-size:15px}
 <div class="card">
 <ul><li>Código Estructural, Real Decreto 470/2021 (BOE-A-2021-13681), amb la correcció d'errors BOE-A-2024-1989.</li><li>CTE DB SE-A Seguridad estructural: Acero.</li></ul><p>Tots els valors s'han transcrit dels textos oficials. ArmaTec és una eina de consulta: no substitueix un programa de càlcul estructural ni constitueix una verificació estructural completa.</p>
 </div>
+
+<h2>Característiques</h2>
+<div class="card"><ul class="carac"><li><b>iPhone i iPad</b> amb iOS 16 o posterior. <b>Android</b> 7.0 o posterior (pròximament a Google Play).</li><li>Funciona <b>sense connexió</b> i no cal crear cap compte.</li><li>En <b>català, castellà i anglès</b>; l'idioma es pot canviar des de la mateixa app.</li><li>Mode fosc i text gran; a l'iPhone i l'iPad, compatible amb VoiceOver.</li><li>Informes <b>PDF</b> en mida A4, amb text seleccionable i un codi QR per descarregar l'app.</li></ul></div>
+
+<h2>Novetats de la versió 1.1</h2>
+<div class="card"><ul class="carac"><li><b>Dibuix a escala</b> a «Nombre de barres i separació», «Equivalència de barres», «Àrees i separacions» i «Àrea d'acer per metre», també a l'informe PDF.</li><li>A la distribució de barres, la distància lliure es marca en vermell quan no arriba al mínim.</li><li>Menús renovats, amb dibuixos més grans i més clars.</li><li>Petites millores als textos.</li></ul></div>
+
+<h2>Preguntes freqüents</h2>
+<div class="card"><details class="faq"><summary>D'on surten les dades?</summary><p>Dels textos oficials: el Código Estructural (Real Decreto 470/2021) amb la correcció d'errors de 2024, i el CTE DB SE-A. Cada resultat indica l'article, la taula i la pàgina del BOE perquè es pugui comprovar.</p></details><details class="faq"><summary>Puc fer servir els resultats en un projecte?</summary><p>ArmaTec és una eina de consulta. No substitueix un programa de càlcul estructural ni una verificació completa: els resultats els ha de revisar un tècnic competent, que és qui n'assumeix la responsabilitat.</p></details><details class="faq"><summary>Cal connexió a internet?</summary><p>No. Totes les taules i els càlculs funcionen sense connexió; només els anuncis i la compra per treure'ls la necessiten.</p></details><details class="faq"><summary>He trobat un error o tinc un suggeriment</summary><p>Escriu-nos a <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a>. Ens ajuda molt saber quin càlcul i quines dades feies servir.</p></details></div>
 
 <h2>Gratuïta i compres</h2>
 <div class="card">
@@ -218,6 +272,10 @@ svg.diag.gran .idx{font-size:15px}
 <p>Un prontuario de hormigón armado en el bolsillo: catálogo de barras de acero, áreas y separaciones, recubrimientos y anclajes según el Código Estructural, y calculadoras para la obra. Cada resultado muestra la fórmula, los datos y la referencia normativa (artículo, tabla y página del BOE).</p>
 <a class="boto" href="https://apps.apple.com/app/id6839388531">Descárgala en el App Store</a> <span class="proxim">Android: próximamente en Google Play</span><details class="tester"><summary>Quiero ser tester</summary><div class="passos"><p>ArmaTec todavía está en pruebas. Si tienes un móvil Android, puedes probarla antes que nadie:</p><ol><li>Entra en el <a href="https://groups.google.com/g/armatec">grupo de testers</a> (armatec@googlegroups.com) y pulsa «Unirme al grupo». Usa la misma cuenta de Google que tienes en el móvil.</li><li>Desde el móvil, <a href="https://play.google.com/apps/testing/com.alviltol.armatec">acepta la invitación a la prueba</a>.</li><li>Instala ArmaTec desde <a href="https://play.google.com/store/apps/details?id=com.alviltol.armatec">Google Play</a>. Si todavía no la ves, espera unos minutos y vuelve a intentarlo.</li><li>Cuéntanos qué te parece en <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a>. ¡Gracias por ayudarnos!</li></ol><p class="nota">Ahora mismo Google está revisando la prueba. Si algún enlace todavía no funciona, vuelve a intentarlo dentro de unos días.</p></div></details>
 </div>
+
+<h2>Capturas</h2>
+<div class="galeria"><figure><img src="img/captures/es/01_home.jpg" width="300" height="652" loading="lazy" alt="Captura de ArmaTec: Menú principal"><figcaption>Menú principal</figcaption></figure><figure><img src="img/captures/es/02_rebars.jpg" width="300" height="652" loading="lazy" alt="Captura de ArmaTec: Barras de acero"><figcaption>Barras de acero</figcaption></figure><figure><img src="img/captures/es/03_covers.jpg" width="300" height="652" loading="lazy" alt="Captura de ArmaTec: Recubrimientos"><figcaption>Recubrimientos</figcaption></figure><figure><img src="img/captures/es/04_official_tables.jpg" width="300" height="652" loading="lazy" alt="Captura de ArmaTec: Tablas oficiales"><figcaption>Tablas oficiales</figcaption></figure><figure><img src="img/captures/es/05_anchorage.jpg" width="300" height="652" loading="lazy" alt="Captura de ArmaTec: Anclajes y solapes"><figcaption>Anclajes y solapes</figcaption></figure><figure><img src="img/captures/es/06_bar_layout.jpg" width="300" height="652" loading="lazy" alt="Captura de ArmaTec: Distribución de barras"><figcaption>Distribución de barras</figcaption></figure><figure><img src="img/captures/es/07_calculators.jpg" width="300" height="652" loading="lazy" alt="Captura de ArmaTec: Calculadoras"><figcaption>Calculadoras</figcaption></figure><figure><img src="img/captures/es/08_search.jpg" width="300" height="652" loading="lazy" alt="Captura de ArmaTec: Buscador"><figcaption>Buscador</figcaption></figure></div>
+<p class="pistes">Desliza para verlas todas.</p>
 
 <h2>Barras de acero</h2>
 <div class="card">
@@ -297,6 +355,36 @@ svg.diag.gran .idx{font-size:15px}
 </svg></figure></div>
 </div>
 
+<div class="card">
+<div class="exemple"><b>Equivalencia de barras</b>4 Ø16 → Ø12: hacen falta <b>8 Ø12</b> (904,78 mm², +12,50 %). Las barras alternativas se redondean al alza: el área nunca queda por debajo de la inicial.
+<figure class="figdiag"><svg class="diag gran" viewBox="0 0 640 351" role="img" aria-label="Cuatro barras Ø16 y ocho barras Ø12 dibujadas a la misma escala, con el signo menor o igual entre los dos grupos.">
+<text class="eti" x="8" y="20">EQUIVALENCIA A ESCALA</text>
+<circle class="barra2" cx="115.5" cy="117.5" r="28.8"/>
+<circle class="barra2" cx="199.0" cy="117.5" r="28.8"/>
+<circle class="barra2" cx="115.5" cy="201.0" r="28.8"/>
+<circle class="barra2" cx="199.0" cy="201.0" r="28.8"/>
+<circle class="barra2" cx="393.4" cy="90.2" r="21.6"/>
+<circle class="barra2" cx="462.6" cy="90.2" r="21.6"/>
+<circle class="barra2" cx="531.7" cy="90.2" r="21.6"/>
+<circle class="barra2" cx="393.4" cy="159.3" r="21.6"/>
+<circle class="barra2" cx="462.6" cy="159.3" r="21.6"/>
+<circle class="barra2" cx="531.7" cy="159.3" r="21.6"/>
+<circle class="barra2" cx="393.4" cy="228.4" r="21.6"/>
+<circle class="barra2" cx="462.6" cy="228.4" r="21.6"/>
+<polyline class="acc" points="328.6,133.4 271.0,152.4 328.6,171.4" style="fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/>
+<line class="acc" x1="271.0" y1="185.2" x2="328.6" y2="185.2" style="stroke-width:6;stroke-linecap:round"/>
+<text x="157.3" y="314.6" text-anchor="middle">4 Ø16</text>
+<text class="sec" x="157.3" y="340.6" text-anchor="middle">804,25 mm²</text>
+<text x="462.6" y="314.6" text-anchor="middle">8 Ø12</text>
+<text class="sec" x="462.6" y="340.6" text-anchor="middle">904,78 mm²</text>
+</svg></figure></div>
+<div class="exemple"><b>Peso de armaduras</b>20 Ø16 de 6 m y 30 Ø8 de 2,5 m:
+<div class="xifres"><div><small>Ø16 · 120,00 m</small><span>189,40 kg</span></div><div><small>Ø8 · 75,00 m</small><span>29,59 kg</span></div><div class="destacat"><small>Total · 195,00 m</small><span>218,99 kg</span></div></div>
+<p class="nota">Peso teórico con una densidad de 7.850 kg/m³. Las líneas se agrupan por diámetro.</p></div>
+<div class="exemple"><b>Área por metro</b>Cualquier separación, no solo las de la tabla. Ø10 cada 12,5 cm:
+<div class="xifres"><div><small>Área por metro</small><span>6,28 cm²/m</span></div><div class="destacat"><small>Barras por metro</small><span>8,00</span></div></div></div>
+</div>
+
 <h2>Tablas oficiales, buscador y PDF</h2>
 <div class="card">
 <p>Las tablas del Código Estructural se pueden consultar tal como figuran en el BOE, con la fila del resultado resaltada. El buscador encuentra diámetros (Ø12), clases (XC3), tablas (44.3) y conceptos (solape, separadores…). Cada cálculo se puede <b>exportar en PDF</b> con los datos, las fórmulas, las referencias y, cuando lo hay, el dibujo a escala, para guardarlo o compartirlo.</p>
@@ -306,6 +394,15 @@ svg.diag.gran .idx{font-size:15px}
 <div class="card">
 <ul><li>Código Estructural, Real Decreto 470/2021 (BOE-A-2021-13681), con la corrección de errores BOE-A-2024-1989.</li><li>CTE DB SE-A Seguridad estructural: Acero.</li></ul><p>Todos los valores se han transcrito de los textos oficiales. ArmaTec es una herramienta de consulta: no sustituye a un programa de cálculo estructural ni constituye una verificación estructural completa.</p>
 </div>
+
+<h2>Características</h2>
+<div class="card"><ul class="carac"><li><b>iPhone y iPad</b> con iOS 16 o posterior. <b>Android</b> 7.0 o posterior (próximamente en Google Play).</li><li>Funciona <b>sin conexión</b> y no hace falta crear ninguna cuenta.</li><li>En <b>catalán, castellano e inglés</b>; el idioma se puede cambiar desde la propia app.</li><li>Modo oscuro y texto grande; en iPhone y iPad, compatible con VoiceOver.</li><li>Informes <b>PDF</b> en tamaño A4, con texto seleccionable y un código QR para descargar la app.</li></ul></div>
+
+<h2>Novedades de la versión 1.1</h2>
+<div class="card"><ul class="carac"><li><b>Dibujo a escala</b> en «Número de barras y separación», «Equivalencia de barras», «Áreas y separaciones» y «Área de acero por metro», también en el informe PDF.</li><li>En la distribución de barras, la distancia libre se marca en rojo cuando no alcanza el mínimo.</li><li>Menús renovados, con dibujos más grandes y claros.</li><li>Pequeñas mejoras en los textos.</li></ul></div>
+
+<h2>Preguntas frecuentes</h2>
+<div class="card"><details class="faq"><summary>¿De dónde salen los datos?</summary><p>De los textos oficiales: el Código Estructural (Real Decreto 470/2021) con la corrección de errores de 2024, y el CTE DB SE-A. Cada resultado indica el artículo, la tabla y la página del BOE para poder comprobarlo.</p></details><details class="faq"><summary>¿Puedo usar los resultados en un proyecto?</summary><p>ArmaTec es una herramienta de consulta. No sustituye a un programa de cálculo estructural ni a una verificación completa: los resultados debe revisarlos un técnico competente, que es quien asume la responsabilidad.</p></details><details class="faq"><summary>¿Hace falta conexión a internet?</summary><p>No. Todas las tablas y los cálculos funcionan sin conexión; solo los anuncios y la compra para quitarlos la necesitan.</p></details><details class="faq"><summary>He encontrado un error o tengo una sugerencia</summary><p>Escríbenos a <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a>. Nos ayuda mucho saber qué cálculo y qué datos usabas.</p></details></div>
 
 <h2>Gratis y compras</h2>
 <div class="card">
@@ -322,6 +419,10 @@ svg.diag.gran .idx{font-size:15px}
 <p>A reinforced concrete handbook in your pocket: steel rebar catalogue, areas and spacing, concrete cover and anchorage according to the Spanish Structural Code (Código Estructural), and calculators for site work. Every result shows the formula, the input data and the code reference (article, table and BOE page).</p>
 <a class="boto" href="https://apps.apple.com/app/id6839388531">Download on the App Store</a> <span class="proxim">Android: coming soon to Google Play</span><details class="tester"><summary>I want to be a tester</summary><div class="passos"><p>ArmaTec is still in testing. If you have an Android phone, you can try it before anyone else:</p><ol><li>Go to the <a href="https://groups.google.com/g/armatec">testers group</a> (armatec@googlegroups.com) and tap “Join group”. Use the same Google account you have on your phone.</li><li>On your phone, <a href="https://play.google.com/apps/testing/com.alviltol.armatec">accept the testing invitation</a>.</li><li>Install ArmaTec from <a href="https://play.google.com/store/apps/details?id=com.alviltol.armatec">Google Play</a>. If you don't see it yet, wait a few minutes and try again.</li><li>Tell us what you think at <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a>. Thanks for helping!</li></ol><p class="nota">Google is currently reviewing the test. If a link doesn't work yet, please try again in a few days.</p></div></details>
 </div>
+
+<h2>Screenshots</h2>
+<div class="galeria"><figure><img src="img/captures/en/01_home.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Main menu"><figcaption>Main menu</figcaption></figure><figure><img src="img/captures/en/02_rebars.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Steel rebars"><figcaption>Steel rebars</figcaption></figure><figure><img src="img/captures/en/03_covers.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Concrete cover"><figcaption>Concrete cover</figcaption></figure><figure><img src="img/captures/en/04_official_tables.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Official tables"><figcaption>Official tables</figcaption></figure><figure><img src="img/captures/en/05_anchorage.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Anchorage and laps"><figcaption>Anchorage and laps</figcaption></figure><figure><img src="img/captures/en/06_bar_layout.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Bar layout"><figcaption>Bar layout</figcaption></figure><figure><img src="img/captures/en/07_calculators.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Calculators"><figcaption>Calculators</figcaption></figure><figure><img src="img/captures/en/08_search.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Search"><figcaption>Search</figcaption></figure></div>
+<p class="pistes">Swipe to see them all.</p>
 
 <h2>Steel rebars</h2>
 <div class="card">
@@ -401,6 +502,36 @@ svg.diag.gran .idx{font-size:15px}
 </svg></figure></div>
 </div>
 
+<div class="card">
+<div class="exemple"><b>Bar equivalence</b>4 Ø16 → Ø12: <b>8 Ø12</b> are needed (904.78 mm², +12.50 %). The alternative bars are rounded up, so the area is never below the initial one.
+<figure class="figdiag"><svg class="diag gran" viewBox="0 0 640 351" role="img" aria-label="Four Ø16 bars and eight Ø12 bars drawn at the same scale, with a less-than-or-equal sign between the two groups.">
+<text class="eti" x="8" y="20">EQUIVALENCE TO SCALE</text>
+<circle class="barra2" cx="115.5" cy="117.5" r="28.8"/>
+<circle class="barra2" cx="199.0" cy="117.5" r="28.8"/>
+<circle class="barra2" cx="115.5" cy="201.0" r="28.8"/>
+<circle class="barra2" cx="199.0" cy="201.0" r="28.8"/>
+<circle class="barra2" cx="393.4" cy="90.2" r="21.6"/>
+<circle class="barra2" cx="462.6" cy="90.2" r="21.6"/>
+<circle class="barra2" cx="531.7" cy="90.2" r="21.6"/>
+<circle class="barra2" cx="393.4" cy="159.3" r="21.6"/>
+<circle class="barra2" cx="462.6" cy="159.3" r="21.6"/>
+<circle class="barra2" cx="531.7" cy="159.3" r="21.6"/>
+<circle class="barra2" cx="393.4" cy="228.4" r="21.6"/>
+<circle class="barra2" cx="462.6" cy="228.4" r="21.6"/>
+<polyline class="acc" points="328.6,133.4 271.0,152.4 328.6,171.4" style="fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/>
+<line class="acc" x1="271.0" y1="185.2" x2="328.6" y2="185.2" style="stroke-width:6;stroke-linecap:round"/>
+<text x="157.3" y="314.6" text-anchor="middle">4 Ø16</text>
+<text class="sec" x="157.3" y="340.6" text-anchor="middle">804.25 mm²</text>
+<text x="462.6" y="314.6" text-anchor="middle">8 Ø12</text>
+<text class="sec" x="462.6" y="340.6" text-anchor="middle">904.78 mm²</text>
+</svg></figure></div>
+<div class="exemple"><b>Reinforcement weight</b>20 Ø16 bars of 6 m and 30 Ø8 bars of 2.5 m:
+<div class="xifres"><div><small>Ø16 · 120.00 m</small><span>189.40 kg</span></div><div><small>Ø8 · 75.00 m</small><span>29.59 kg</span></div><div class="destacat"><small>Total · 195.00 m</small><span>218.99 kg</span></div></div>
+<p class="nota">Theoretical weight with a density of 7,850 kg/m³. Lines are grouped by diameter.</p></div>
+<div class="exemple"><b>Area per metre</b>Any spacing, not only those in the table. Ø10 at 12.5 cm:
+<div class="xifres"><div><small>Area per metre</small><span>6.28 cm²/m</span></div><div class="destacat"><small>Bars per metre</small><span>8.00</span></div></div></div>
+</div>
+
 <h2>Official tables, search and PDF</h2>
 <div class="card">
 <p>The tables of the Spanish Structural Code can be viewed as published in the BOE, with the result row highlighted. Search finds diameters (Ø12), classes (XC3), tables (44.3) and concepts (lap, spacers…). Every calculation can be <b>exported to PDF</b> with the data, formulas, references and, where available, the scale drawing, to save or share it.</p>
@@ -410,6 +541,15 @@ svg.diag.gran .idx{font-size:15px}
 <div class="card">
 <ul><li>Spanish Structural Code (Código Estructural), Royal Decree 470/2021 (BOE-A-2021-13681), with the correction of errors BOE-A-2024-1989.</li><li>CTE DB SE-A Structural safety: Steel.</li></ul><p>All values have been transcribed from the official texts. ArmaTec is a reference tool: it does not replace structural design software and is not a complete structural verification.</p>
 </div>
+
+<h2>Features</h2>
+<div class="card"><ul class="carac"><li><b>iPhone and iPad</b> with iOS 16 or later. <b>Android</b> 7.0 or later (coming soon to Google Play).</li><li>Works <b>offline</b>, with no account needed.</li><li>In <b>Catalan, Spanish and English</b>; the language can be changed in the app itself.</li><li>Dark mode and large text; on iPhone and iPad, works with VoiceOver.</li><li>A4 <b>PDF</b> reports with selectable text and a QR code to download the app.</li></ul></div>
+
+<h2>What's new in version 1.1</h2>
+<div class="card"><ul class="carac"><li><b>Drawn to scale</b> results in “Number of bars and spacing”, “Bar equivalence”, “Areas and spacing” and “Steel area per metre”, also in the PDF report.</li><li>In the bar layout, the clear spacing is shown in red when it falls below the minimum.</li><li>Redesigned menus with larger, clearer illustrations.</li><li>Minor text improvements.</li></ul></div>
+
+<h2>Frequently asked questions</h2>
+<div class="card"><details class="faq"><summary>Where does the data come from?</summary><p>From the official texts: the Spanish Structural Code (Real Decreto 470/2021) with its 2024 corrections, and CTE DB SE-A. Every result states the article, table and BOE page so it can be checked.</p></details><details class="faq"><summary>Can I use the results in a project?</summary><p>ArmaTec is a reference tool. It does not replace structural design software or a complete verification: results must be reviewed by a qualified engineer, who takes responsibility for them.</p></details><details class="faq"><summary>Do I need an internet connection?</summary><p>No. All tables and calculations work offline; only the ads and the purchase to remove them need a connection.</p></details><details class="faq"><summary>I found a mistake or have a suggestion</summary><p>Write to us at <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a>. It helps a lot to know which calculation and which data you were using.</p></details></div>
 
 <h2>Free and purchases</h2>
 <div class="card">
