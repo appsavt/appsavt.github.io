@@ -112,7 +112,7 @@ svg.diag.gran .idx{font-size:15px}
 <header class="cap"><img src="img/icona.png" width="72" height="72" alt="Icona d'ArmaTec"><div><h1>ArmaTec</h1><p class="meta">Android, iPhone i iPad</p></div></header>
 <div class="card">
 <p>Prontuari de formigó armat a la butxaca: catàleg de barres d'acer, àrees i separacions, recobriments i ancoratges segons el Código Estructural, i calculadores per a l'obra. Cada resultat mostra la fórmula, les dades i la referència normativa (article, taula i pàgina del BOE).</p>
-<span class="proxim">Pròximament a Google Play i a l'App Store</span><details class="tester"><summary>Vull ser tester</summary><div class="passos"><p>ArmaTec encara està en proves. Si tens un mòbil Android, la pots provar abans que ningú:</p><ol><li>Entra al <a href="https://groups.google.com/g/armatec">grup de testers</a> (armatec@googlegroups.com) i prem «Unir-me al grup». Fes servir el mateix compte de Google que tens al mòbil.</li><li>Des del mòbil, <a href="https://play.google.com/apps/testing/com.alviltol.armatec">accepta la invitació a la prova</a>.</li><li>Instal·la ArmaTec des de <a href="https://play.google.com/store/apps/details?id=com.alviltol.armatec">Google Play</a>. Si encara no la veus, espera uns minuts i torna-ho a provar.</li><li>Explica'ns què en penses a <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a>. Gràcies per ajudar-nos!</li></ol><p class="nota">Ara mateix Google està revisant la prova. Si algun enllaç encara no funciona, torna-ho a provar d'aquí a uns dies.</p></div></details>
+<a class="boto" href="https://apps.apple.com/app/id6839388531">Descarrega-la a l'App Store</a> <span class="proxim">Android: pròximament a Google Play</span><details class="tester"><summary>Vull ser tester</summary><div class="passos"><p>ArmaTec encara està en proves. Si tens un mòbil Android, la pots provar abans que ningú:</p><ol><li>Entra al <a href="https://groups.google.com/g/armatec">grup de testers</a> (armatec@googlegroups.com) i prem «Unir-me al grup». Fes servir el mateix compte de Google que tens al mòbil.</li><li>Des del mòbil, <a href="https://play.google.com/apps/testing/com.alviltol.armatec">accepta la invitació a la prova</a>.</li><li>Instal·la ArmaTec des de <a href="https://play.google.com/store/apps/details?id=com.alviltol.armatec">Google Play</a>. Si encara no la veus, espera uns minuts i torna-ho a provar.</li><li>Explica'ns què en penses a <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a>. Gràcies per ajudar-nos!</li></ol><p class="nota">Ara mateix Google està revisant la prova. Si algun enllaç encara no funciona, torna-ho a provar d'aquí a uns dies.</p></div></details>
 </div>
 
 <h2>Barres d'acer</h2>
@@ -175,13 +175,27 @@ svg.diag.gran .idx{font-size:15px}
 <h2>Calculadores</h2>
 <div class="card">
 <ul><li><b>Àrea d'acer total</b> de n barres.</li><li><b>Equivalència de barres</b>: quantes barres d'un altre diàmetre igualen o superen l'àrea.</li><li><b>Àrea per metre</b> per a qualsevol separació.</li><li><b>Pes d'armadures</b> per línies de barres, amb resum per diàmetre.</li><li><b>Nombre de barres i separació</b> en una amplada, amb la comprovació de la distància lliure mínima (art. 49.4.1).</li></ul>
+<p><b>Novetat:</b> el nombre de barres i separació, l'equivalència de barres i l'àrea per metre mostren el resultat amb un <b>dibuix a escala</b> i les cotes principals. A l'equivalència, les barres inicials i les alternatives es dibuixen a la mateixa escala.</p>
 <div class="exemple"><b>Exemple</b>Biga de 30 cm, c<sub>nom</sub> = 30 mm, estrep Ø8, barres Ø16 cada 10 cm com a màxim:
-<div class="xifres"><div class="destacat"><small>Barres</small><span>4 Ø16</span></div><div><small>Separació lliure</small><span>53,3 mm ✅</span></div><div><small>Mínim</small><span>25,0 mm</span></div></div></div>
+<div class="xifres"><div class="destacat"><small>Barres</small><span>4 Ø16</span></div><div><small>Separació lliure</small><span>53,3 mm ✅</span></div><div><small>Mínim</small><span>25,0 mm</span></div></div>
+<figure class="figdiag"><svg class="diag gran" viewBox="0 0 640 365" role="img" aria-label="Secció de la biga dibuixada a escala: estrep, quatre barres Ø16 i cotes de l'amplada, la separació lliure i la separació entre eixos.">
+<text class="eti" x="8" y="20">SECCIÓ A ESCALA</text>
+<line class="acc" x1="80" y1="40" x2="560" y2="40"/><line class="acc" x1="74" y1="46" x2="86" y2="34"/><line class="acc" x1="554" y1="46" x2="566" y2="34"/>
+<text x="320" y="32" text-anchor="middle">b = 300 mm</text>
+<rect class="form" x="80" y="50" width="480" height="240"/>
+<rect class="estrep" x="134.4" y="104.4" width="371.2" height="131.2" rx="19.2" style="stroke-width:12.8"/>
+<circle class="barra2" cx="153.6" cy="216.4" r="12.8"/><circle class="barra2" cx="264.5" cy="216.4" r="12.8"/><circle class="barra2" cx="375.5" cy="216.4" r="12.8"/><circle class="barra2" cx="486.4" cy="216.4" r="12.8"/>
+<line class="guia" x1="153.6" y1="290" x2="153.6" y2="350"/><line class="guia" x1="264.5" y1="290" x2="264.5" y2="350"/><line class="guia" x1="166.4" y1="290" x2="166.4" y2="318"/><line class="guia" x1="251.7" y1="290" x2="251.7" y2="318"/>
+<line class="acc" x1="166.4" y1="312" x2="251.7" y2="312"/><line class="acc" x1="160.4" y1="318" x2="172.4" y2="306"/><line class="acc" x1="245.7" y1="318" x2="257.7" y2="306"/>
+<text x="266" y="319">e = 53,3 mm</text>
+<line class="acc" x1="153.6" y1="344" x2="264.5" y2="344"/><line class="acc" x1="147.6" y1="350" x2="159.6" y2="338"/><line class="acc" x1="258.5" y1="350" x2="270.5" y2="338"/>
+<text x="280" y="351">s = 69,3 mm</text>
+</svg></figure></div>
 </div>
 
 <h2>Taules oficials, cercador i PDF</h2>
 <div class="card">
-<p>Les taules del Código Estructural es poden consultar tal com figuren al BOE, amb la fila del resultat ressaltada. El cercador troba diàmetres (Ø12), classes (XC3), taules (44.3) i conceptes (solapament, separadors…). Cada càlcul es pot <b>exportar en PDF</b> amb les dades, les fórmules i les referències, per desar-lo o compartir-lo.</p>
+<p>Les taules del Código Estructural es poden consultar tal com figuren al BOE, amb la fila del resultat ressaltada. El cercador troba diàmetres (Ø12), classes (XC3), taules (44.3) i conceptes (solapament, separadors…). Cada càlcul es pot <b>exportar en PDF</b> amb les dades, les fórmules, les referències i, quan n'hi ha, el dibuix a escala, per desar-lo o compartir-lo.</p>
 </div>
 
 <h2>Normativa</h2>
@@ -202,7 +216,7 @@ svg.diag.gran .idx{font-size:15px}
 <header class="cap"><img src="img/icona.png" width="72" height="72" alt="Icono de ArmaTec"><div><h1>ArmaTec</h1><p class="meta">Android, iPhone y iPad</p></div></header>
 <div class="card">
 <p>Un prontuario de hormigón armado en el bolsillo: catálogo de barras de acero, áreas y separaciones, recubrimientos y anclajes según el Código Estructural, y calculadoras para la obra. Cada resultado muestra la fórmula, los datos y la referencia normativa (artículo, tabla y página del BOE).</p>
-<span class="proxim">Próximamente en Google Play y en el App Store</span><details class="tester"><summary>Quiero ser tester</summary><div class="passos"><p>ArmaTec todavía está en pruebas. Si tienes un móvil Android, puedes probarla antes que nadie:</p><ol><li>Entra en el <a href="https://groups.google.com/g/armatec">grupo de testers</a> (armatec@googlegroups.com) y pulsa «Unirme al grupo». Usa la misma cuenta de Google que tienes en el móvil.</li><li>Desde el móvil, <a href="https://play.google.com/apps/testing/com.alviltol.armatec">acepta la invitación a la prueba</a>.</li><li>Instala ArmaTec desde <a href="https://play.google.com/store/apps/details?id=com.alviltol.armatec">Google Play</a>. Si todavía no la ves, espera unos minutos y vuelve a intentarlo.</li><li>Cuéntanos qué te parece en <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a>. ¡Gracias por ayudarnos!</li></ol><p class="nota">Ahora mismo Google está revisando la prueba. Si algún enlace todavía no funciona, vuelve a intentarlo dentro de unos días.</p></div></details>
+<a class="boto" href="https://apps.apple.com/app/id6839388531">Descárgala en el App Store</a> <span class="proxim">Android: próximamente en Google Play</span><details class="tester"><summary>Quiero ser tester</summary><div class="passos"><p>ArmaTec todavía está en pruebas. Si tienes un móvil Android, puedes probarla antes que nadie:</p><ol><li>Entra en el <a href="https://groups.google.com/g/armatec">grupo de testers</a> (armatec@googlegroups.com) y pulsa «Unirme al grupo». Usa la misma cuenta de Google que tienes en el móvil.</li><li>Desde el móvil, <a href="https://play.google.com/apps/testing/com.alviltol.armatec">acepta la invitación a la prueba</a>.</li><li>Instala ArmaTec desde <a href="https://play.google.com/store/apps/details?id=com.alviltol.armatec">Google Play</a>. Si todavía no la ves, espera unos minutos y vuelve a intentarlo.</li><li>Cuéntanos qué te parece en <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a>. ¡Gracias por ayudarnos!</li></ol><p class="nota">Ahora mismo Google está revisando la prueba. Si algún enlace todavía no funciona, vuelve a intentarlo dentro de unos días.</p></div></details>
 </div>
 
 <h2>Barras de acero</h2>
@@ -245,13 +259,13 @@ svg.diag.gran .idx{font-size:15px}
 <p class="nota">El recubrimiento nominal es el tamaño de los separadores. Con varias clases se toma el valor más exigente.</p></div>
 </div>
 
-<h2>Anclajes y solapos</h2>
+<h2>Anclajes y solapes</h2>
 <div class="card">
-<p>Longitud básica de anclaje, longitud neta y longitud de solapo según el apartado 49.5 del Código Estructural: diámetro, acero, resistencia, posición I o II, tracción o compresión, tipo de anclaje, aprovechamiento, efectos dinámicos, grupos de barras y porcentaje solapado. Aplica el texto corregido por el BOE de 2024 («≮», no menor que).</p>
+<p>Longitud básica de anclaje, longitud neta y longitud de solape según el apartado 49.5 del Código Estructural: diámetro, acero, resistencia, posición I o II, tracción o compresión, tipo de anclaje, aprovechamiento, efectos dinámicos, grupos de barras y porcentaje solapado. Aplica el texto corregido por el BOE de 2024 («≮», no menor que).</p>
 <div class="exemple"><b>Ejemplo</b>Barra Ø16, B 500 S, fck 25, posición I, prolongación recta, 50 % solapado
 <ol class="proces"><li>m · Ø² = 1,5 · 16² = 384 mm</li><li>f<sub>yk</sub> · Ø / 20 = 500 · 16 / 20 = 400 mm → l<sub>b</sub> = 400 mm</li><li>l<sub>b,neta</sub> = l<sub>b</sub> · β · A<sub>s</sub>/A<sub>s,real</sub> = 400 mm (mínimo 160 mm)</li><li>l<sub>s</sub> = α · l<sub>b,neta</sub> = 1,8 · 400 = 720 mm</li></ol>
 <div class="xifres"><div><small>l<sub>b</sub></small><span>400 mm</span></div><div><small>Anclaje</small><span>400 mm</span></div><div class="destacat"><small>Solapo l<sub>s</sub></small><span>720 mm</span></div></div>
-<figure class="figdiag"><svg class="diag gran" viewBox="0 0 640 165" role="img" aria-label="Esquema de un solapo: dos barras una al lado de la otra a lo largo de la longitud de solapo.">
+<figure class="figdiag"><svg class="diag gran" viewBox="0 0 640 165" role="img" aria-label="Esquema de un solape: dos barras una al lado de la otra a lo largo de la longitud de solape.">
 <text class="eti" x="8" y="20">SOLAPO</text>
 <rect class="barra" x="40" y="62" width="380" height="14" rx="7"/>
 <rect class="barra2" x="220" y="82" width="380" height="14" rx="7"/>
@@ -265,13 +279,27 @@ svg.diag.gran .idx{font-size:15px}
 <h2>Calculadoras</h2>
 <div class="card">
 <ul><li><b>Área de acero total</b> de n barras.</li><li><b>Equivalencia de barras</b>: cuántas barras de otro diámetro igualan o superan el área.</li><li><b>Área por metro</b> para cualquier separación.</li><li><b>Peso de armaduras</b> por líneas de barras, con resumen por diámetro.</li><li><b>Número de barras y separación</b> en un ancho, con la comprobación de la distancia libre mínima (art. 49.4.1).</li></ul>
+<p><b>Novedad:</b> el número de barras y separación, la equivalencia de barras y el área por metro muestran el resultado con un <b>dibujo a escala</b> y las cotas principales. En la equivalencia, las barras iniciales y las alternativas se dibujan a la misma escala.</p>
 <div class="exemple"><b>Ejemplo</b>Viga de 30 cm, c<sub>nom</sub> = 30 mm, cerco Ø8, barras Ø16 cada 10 cm como máximo:
-<div class="xifres"><div class="destacat"><small>Barras</small><span>4 Ø16</span></div><div><small>Separación libre</small><span>53,3 mm ✅</span></div><div><small>Mínimo</small><span>25,0 mm</span></div></div></div>
+<div class="xifres"><div class="destacat"><small>Barras</small><span>4 Ø16</span></div><div><small>Separación libre</small><span>53,3 mm ✅</span></div><div><small>Mínimo</small><span>25,0 mm</span></div></div>
+<figure class="figdiag"><svg class="diag gran" viewBox="0 0 640 365" role="img" aria-label="Sección de la viga dibujada a escala: cerco, cuatro barras Ø16 y cotas del ancho, la separación libre y la separación entre ejes.">
+<text class="eti" x="8" y="20">SECCIÓN A ESCALA</text>
+<line class="acc" x1="80" y1="40" x2="560" y2="40"/><line class="acc" x1="74" y1="46" x2="86" y2="34"/><line class="acc" x1="554" y1="46" x2="566" y2="34"/>
+<text x="320" y="32" text-anchor="middle">b = 300 mm</text>
+<rect class="form" x="80" y="50" width="480" height="240"/>
+<rect class="estrep" x="134.4" y="104.4" width="371.2" height="131.2" rx="19.2" style="stroke-width:12.8"/>
+<circle class="barra2" cx="153.6" cy="216.4" r="12.8"/><circle class="barra2" cx="264.5" cy="216.4" r="12.8"/><circle class="barra2" cx="375.5" cy="216.4" r="12.8"/><circle class="barra2" cx="486.4" cy="216.4" r="12.8"/>
+<line class="guia" x1="153.6" y1="290" x2="153.6" y2="350"/><line class="guia" x1="264.5" y1="290" x2="264.5" y2="350"/><line class="guia" x1="166.4" y1="290" x2="166.4" y2="318"/><line class="guia" x1="251.7" y1="290" x2="251.7" y2="318"/>
+<line class="acc" x1="166.4" y1="312" x2="251.7" y2="312"/><line class="acc" x1="160.4" y1="318" x2="172.4" y2="306"/><line class="acc" x1="245.7" y1="318" x2="257.7" y2="306"/>
+<text x="266" y="319">e = 53,3 mm</text>
+<line class="acc" x1="153.6" y1="344" x2="264.5" y2="344"/><line class="acc" x1="147.6" y1="350" x2="159.6" y2="338"/><line class="acc" x1="258.5" y1="350" x2="270.5" y2="338"/>
+<text x="280" y="351">s = 69,3 mm</text>
+</svg></figure></div>
 </div>
 
 <h2>Tablas oficiales, buscador y PDF</h2>
 <div class="card">
-<p>Las tablas del Código Estructural se pueden consultar tal como figuran en el BOE, con la fila del resultado resaltada. El buscador encuentra diámetros (Ø12), clases (XC3), tablas (44.3) y conceptos (solapo, separadores…). Cada cálculo se puede <b>exportar en PDF</b> con los datos, las fórmulas y las referencias, para guardarlo o compartirlo.</p>
+<p>Las tablas del Código Estructural se pueden consultar tal como figuran en el BOE, con la fila del resultado resaltada. El buscador encuentra diámetros (Ø12), clases (XC3), tablas (44.3) y conceptos (solape, separadores…). Cada cálculo se puede <b>exportar en PDF</b> con los datos, las fórmulas, las referencias y, cuando lo hay, el dibujo a escala, para guardarlo o compartirlo.</p>
 </div>
 
 <h2>Normativa</h2>
@@ -292,7 +320,7 @@ svg.diag.gran .idx{font-size:15px}
 <header class="cap"><img src="img/icona.png" width="72" height="72" alt="ArmaTec icon"><div><h1>ArmaTec</h1><p class="meta">Android, iPhone and iPad</p></div></header>
 <div class="card">
 <p>A reinforced concrete handbook in your pocket: steel rebar catalogue, areas and spacing, concrete cover and anchorage according to the Spanish Structural Code (Código Estructural), and calculators for site work. Every result shows the formula, the input data and the code reference (article, table and BOE page).</p>
-<span class="proxim">Coming soon to Google Play and the App Store</span><details class="tester"><summary>I want to be a tester</summary><div class="passos"><p>ArmaTec is still in testing. If you have an Android phone, you can try it before anyone else:</p><ol><li>Go to the <a href="https://groups.google.com/g/armatec">testers group</a> (armatec@googlegroups.com) and tap “Join group”. Use the same Google account you have on your phone.</li><li>On your phone, <a href="https://play.google.com/apps/testing/com.alviltol.armatec">accept the testing invitation</a>.</li><li>Install ArmaTec from <a href="https://play.google.com/store/apps/details?id=com.alviltol.armatec">Google Play</a>. If you don't see it yet, wait a few minutes and try again.</li><li>Tell us what you think at <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a>. Thanks for helping!</li></ol><p class="nota">Google is currently reviewing the test. If a link doesn't work yet, please try again in a few days.</p></div></details>
+<a class="boto" href="https://apps.apple.com/app/id6839388531">Download on the App Store</a> <span class="proxim">Android: coming soon to Google Play</span><details class="tester"><summary>I want to be a tester</summary><div class="passos"><p>ArmaTec is still in testing. If you have an Android phone, you can try it before anyone else:</p><ol><li>Go to the <a href="https://groups.google.com/g/armatec">testers group</a> (armatec@googlegroups.com) and tap “Join group”. Use the same Google account you have on your phone.</li><li>On your phone, <a href="https://play.google.com/apps/testing/com.alviltol.armatec">accept the testing invitation</a>.</li><li>Install ArmaTec from <a href="https://play.google.com/store/apps/details?id=com.alviltol.armatec">Google Play</a>. If you don't see it yet, wait a few minutes and try again.</li><li>Tell us what you think at <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a>. Thanks for helping!</li></ol><p class="nota">Google is currently reviewing the test. If a link doesn't work yet, please try again in a few days.</p></div></details>
 </div>
 
 <h2>Steel rebars</h2>
@@ -355,13 +383,27 @@ svg.diag.gran .idx{font-size:15px}
 <h2>Calculators</h2>
 <div class="card">
 <ul><li><b>Total steel area</b> of n bars.</li><li><b>Bar equivalence</b>: how many bars of another diameter match or exceed the area.</li><li><b>Area per metre</b> for any spacing.</li><li><b>Reinforcement weight</b> by bar lines, with a summary by diameter.</li><li><b>Number of bars and spacing</b> within a width, with the minimum clear spacing check (art. 49.4.1).</li></ul>
+<p><b>New:</b> number of bars and spacing, bar equivalence and area per metre show the result <b>drawn to scale</b> with its main dimensions. In the equivalence, the initial and alternative bars are drawn at the same scale.</p>
 <div class="exemple"><b>Example</b>30 cm beam, c<sub>nom</sub> = 30 mm, Ø8 links, Ø16 bars at no more than 10 cm:
-<div class="xifres"><div class="destacat"><small>Bars</small><span>4 Ø16</span></div><div><small>Clear spacing</small><span>53.3 mm ✅</span></div><div><small>Minimum</small><span>25.0 mm</span></div></div></div>
+<div class="xifres"><div class="destacat"><small>Bars</small><span>4 Ø16</span></div><div><small>Clear spacing</small><span>53.3 mm ✅</span></div><div><small>Minimum</small><span>25.0 mm</span></div></div>
+<figure class="figdiag"><svg class="diag gran" viewBox="0 0 640 365" role="img" aria-label="Beam section drawn to scale: stirrup, four Ø16 bars and dimensions of the width, the clear spacing and the centre-to-centre spacing.">
+<text class="eti" x="8" y="20">SECTION TO SCALE</text>
+<line class="acc" x1="80" y1="40" x2="560" y2="40"/><line class="acc" x1="74" y1="46" x2="86" y2="34"/><line class="acc" x1="554" y1="46" x2="566" y2="34"/>
+<text x="320" y="32" text-anchor="middle">b = 300 mm</text>
+<rect class="form" x="80" y="50" width="480" height="240"/>
+<rect class="estrep" x="134.4" y="104.4" width="371.2" height="131.2" rx="19.2" style="stroke-width:12.8"/>
+<circle class="barra2" cx="153.6" cy="216.4" r="12.8"/><circle class="barra2" cx="264.5" cy="216.4" r="12.8"/><circle class="barra2" cx="375.5" cy="216.4" r="12.8"/><circle class="barra2" cx="486.4" cy="216.4" r="12.8"/>
+<line class="guia" x1="153.6" y1="290" x2="153.6" y2="350"/><line class="guia" x1="264.5" y1="290" x2="264.5" y2="350"/><line class="guia" x1="166.4" y1="290" x2="166.4" y2="318"/><line class="guia" x1="251.7" y1="290" x2="251.7" y2="318"/>
+<line class="acc" x1="166.4" y1="312" x2="251.7" y2="312"/><line class="acc" x1="160.4" y1="318" x2="172.4" y2="306"/><line class="acc" x1="245.7" y1="318" x2="257.7" y2="306"/>
+<text x="266" y="319">e = 53.3 mm</text>
+<line class="acc" x1="153.6" y1="344" x2="264.5" y2="344"/><line class="acc" x1="147.6" y1="350" x2="159.6" y2="338"/><line class="acc" x1="258.5" y1="350" x2="270.5" y2="338"/>
+<text x="280" y="351">s = 69.3 mm</text>
+</svg></figure></div>
 </div>
 
 <h2>Official tables, search and PDF</h2>
 <div class="card">
-<p>The tables of the Spanish Structural Code can be viewed as published in the BOE, with the result row highlighted. Search finds diameters (Ø12), classes (XC3), tables (44.3) and concepts (lap, spacers…). Every calculation can be <b>exported to PDF</b> with the data, formulas and references, to save or share it.</p>
+<p>The tables of the Spanish Structural Code can be viewed as published in the BOE, with the result row highlighted. Search finds diameters (Ø12), classes (XC3), tables (44.3) and concepts (lap, spacers…). Every calculation can be <b>exported to PDF</b> with the data, formulas, references and, where available, the scale drawing, to save or share it.</p>
 </div>
 
 <h2>Codes</h2>
