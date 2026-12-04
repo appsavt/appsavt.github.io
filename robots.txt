@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://appsavt.github.io/sitemap.xml

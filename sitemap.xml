@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://appsavt.github.io/</loc></url>
+  <url>
+    <loc>https://appsavt.github.io/armatec/</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://appsavt.github.io/armatec/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://appsavt.github.io/armatec/es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://appsavt.github.io/armatec/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://appsavt.github.io/armatec/en/"/>
+  </url>
+  <url>
+    <loc>https://appsavt.github.io/armatec/es/</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://appsavt.github.io/armatec/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://appsavt.github.io/armatec/es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://appsavt.github.io/armatec/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://appsavt.github.io/armatec/en/"/>
+  </url>
+  <url>
+    <loc>https://appsavt.github.io/armatec/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://appsavt.github.io/armatec/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://appsavt.github.io/armatec/es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://appsavt.github.io/armatec/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://appsavt.github.io/armatec/en/"/>
+  </url>
+  <url><loc>https://appsavt.github.io/armatec/privacitat.html</loc></url>
+  <url><loc>https://appsavt.github.io/perfiles/</loc></url>
+  <url><loc>https://appsavt.github.io/perfiles/privacitat.html</loc></url>
+  <url><loc>https://appsavt.github.io/privacitat.html</loc></url>
+</urlset>

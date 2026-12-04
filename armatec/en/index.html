@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArmaTec: reinforced concrete reference · rebars, concrete cover, anchorage and laps</title>
+<meta name="description" content="Free app for iPhone, iPad and Android: steel rebars, area per metre, concrete cover, anchorage and lap lengths under the Spanish Structural Code, calculators and PDF reports. Works offline.">
+<style>
+:root{--fons:#F4F5F7;--sup:#FFFFFF;--text:#12161C;--sec:#5A6270;--accent:#1D5FA8;--suau:#EAF1FA;--vora:#E2E5EA}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fons:#0E1116;--sup:#171B22;--text:#E8EBF0;--sec:#9AA3B2;--accent:#6FA6E8;--suau:#1B2A3D;--vora:#2A303A}}
+:root[data-theme="dark"]{--fons:#0E1116;--sup:#171B22;--text:#E8EBF0;--sec:#9AA3B2;--accent:#6FA6E8;--suau:#1B2A3D;--vora:#2A303A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fons);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--sec);margin:32px 0 10px}
+p{margin:0 0 10px}
+p:last-child{margin-bottom:0}
+ul,ol{margin:0 0 10px;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--accent)}
+.card{background:var(--sup);border:1px solid var(--vora);border-radius:16px;padding:20px;margin-bottom:12px}
+.meta{color:var(--sec);font-size:14px;margin-bottom:20px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+nav a{padding:6px 12px;border-radius:999px;background:var(--suau);text-decoration:none;font-size:14px;font-weight:600}
+nav a[aria-current="true"]{background:var(--accent);color:#fff}
+section.llengua{margin-bottom:48px}
+.peu{color:var(--sec);font-size:13px;margin-top:32px}
+.tester{margin-top:12px}
+.tester>summary{list-style:none;cursor:pointer;display:inline-block;background:var(--accent);color:#fff;font-weight:600;padding:12px 20px;border-radius:12px}
+.tester>summary::-webkit-details-marker{display:none}
+.tester>summary::after{content:" ▾"}
+.tester[open]>summary::after{content:" ▴"}
+.tester .passos{margin-top:12px;padding:14px 16px;background:var(--suau);border-radius:12px}
+.tester .passos p{margin:0 0 8px}
+.tester ol{margin:0;padding-left:22px}
+.tester li{margin:6px 0}
+.tester .nota{margin:10px 0 0;font-size:13px;color:var(--sec)}
+.proxim{display:inline-block;background:var(--suau);color:var(--accent);font-weight:600;padding:12px 20px;border-radius:12px;margin-top:8px}
+.boto{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:12px;margin-top:8px}
+.exemple{background:var(--suau);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:15px}
+.exemple b:first-child{display:block;color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.xifres{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.xifres div{background:var(--sup);border:1px solid var(--vora);border-radius:10px;padding:8px 10px}
+.xifres small{display:block;color:var(--sec);font-size:12px}
+.xifres span{font-weight:700;font-variant-numeric:tabular-nums}
+.etq{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--suau);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px;text-transform:none;letter-spacing:0}
+.cap{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.cap img{border-radius:16px;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.cap .meta{margin:0}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--sec);text-align:center;margin-top:4px}
+img{max-width:100%;height:auto}
+.families{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.families img{display:block;margin:0 auto}
+.dibuix{background:#fff;border-radius:10px;padding:6px;display:block}
+.fitxa{display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:12px;align-items:center;margin-top:10px}
+.fitxa .xifres{margin-top:0}
+.solis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 14px}
+@media (max-width:420px){.fitxa{grid-template-columns:1fr}.fitxa .dibuix{max-width:160px;margin:0 auto}}
+.sub{font-weight:700;margin:16px 0 6px;color:var(--text)}
+table.dades{width:100%;border-collapse:collapse;background:var(--sup);border-radius:10px;overflow:hidden;font-size:14px}
+table.dades td,table.dades th{padding:6px 10px;border-top:1px solid var(--vora);text-align:left;vertical-align:top}
+table.dades tr.grup th{background:var(--fons);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--sec)}
+table.dades tr:first-child th,table.dades tr:first-child td{border-top:0}
+table.dades .sim{font-weight:700;white-space:nowrap;width:2.5em}
+table.dades .val{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+table.entrada .val{white-space:normal}
+ol.proces{background:var(--sup);border-radius:10px;padding:10px 12px 10px 32px;font-size:14px;margin:0}
+.xifres .destacat{background:var(--accent);border-color:var(--accent)}
+.xifres .destacat small,.xifres .destacat span{color:var(--sup)}
+.figdiag{background:var(--sup);border-radius:10px;padding:12px;margin-top:12px}
+svg.diag{display:block;width:100%;height:auto;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+svg.diag text{fill:var(--text)}
+svg.diag .eti{fill:var(--sec);font-size:13px;font-weight:700;letter-spacing:.04em}
+svg.diag .sec{fill:var(--sec);font-size:13px}
+svg.diag .idx{font-size:11px}
+svg.diag .acc-t{fill:var(--accent);font-weight:600}
+svg.diag .acc{stroke:var(--accent);stroke-width:2}
+svg.diag .acc-f{fill:var(--accent)}
+svg.diag .biga{fill:var(--text)}
+svg.diag .sup{fill:none;stroke:var(--text);stroke-width:2}
+svg.diag .rea{stroke:#C2410C;stroke-width:3}
+svg.diag .rea-f{fill:#C2410C}
+svg.diag .mom{fill:var(--accent);fill-opacity:.18;stroke:var(--accent);stroke-width:2}
+svg.diag .base{stroke:var(--text);stroke-width:2}
+svg.diag .guia{stroke:var(--sec);stroke-width:1;stroke-dasharray:4 4}
+svg.diag .def{fill:none;stroke:var(--accent);stroke-width:3}
+.nota{font-size:14px;color:var(--sec);margin-top:10px}
+.enrere{margin:0 0 16px;font-size:14px}.enrere a{text-decoration:none;font-weight:600}
+.peu a{white-space:nowrap}
+svg.diag .form{fill:var(--suau);stroke:var(--sec);stroke-width:1.5}
+svg.diag .estrep{fill:none;stroke:var(--text);stroke-width:2.5}
+svg.diag .barra{fill:var(--text)}
+svg.diag .barra2{fill:var(--accent)}
+svg.diag .tou{fill:var(--accent);fill-opacity:.35}
+svg.diag.gran text{font-size:22px}
+h1 .lema{display:block;font-size:17px;font-weight:600;color:var(--sec);margin-top:2px}
+.galeria{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.galeria figure{flex:0 0 auto;width:180px;margin:0;scroll-snap-align:start}
+.galeria img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--vora);background:var(--sup)}
+.galeria figcaption{font-size:13px;color:var(--sec);text-align:center;margin-top:6px}
+.pistes{font-size:13px;color:var(--sec);margin:4px 0 0}
+details.faq{border-top:1px solid var(--vora);padding:10px 0}
+details.faq:first-of-type{border-top:0;padding-top:0}
+details.faq summary{cursor:pointer;font-weight:600}
+details.faq p{margin:8px 0 0}
+ul.carac{margin:0;padding-left:20px}
+ul.carac li{margin:4px 0}
+svg.diag.gran .eti{font-size:17px}
+svg.diag.gran .sec{font-size:19px}
+svg.diag.gran .idx{font-size:15px}
+</style>
+<link rel="canonical" href="https://appsavt.github.io/armatec/en/">
+<link rel="alternate" hreflang="ca" href="https://appsavt.github.io/armatec/">
+<link rel="alternate" hreflang="es" href="https://appsavt.github.io/armatec/es/">
+<link rel="alternate" hreflang="en" href="https://appsavt.github.io/armatec/en/">
+<link rel="alternate" hreflang="x-default" href="https://appsavt.github.io/armatec/en/">
+<link rel="icon" href="../img/icona.png">
+<link rel="apple-touch-icon" href="../img/icona.png">
+<meta name="apple-itunes-app" content="app-id=6839388531">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ArmaTec">
+<meta property="og:title" content="ArmaTec: reinforced concrete reference · rebars, concrete cover, anchorage and laps">
+<meta property="og:description" content="Free app for iPhone, iPad and Android: steel rebars, area per metre, concrete cover, anchorage and lap lengths under the Spanish Structural Code, calculators and PDF reports. Works offline.">
+<meta property="og:url" content="https://appsavt.github.io/armatec/en/">
+<meta property="og:image" content="https://appsavt.github.io/armatec/img/compartir-en.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ArmaTec", "description": "Reinforced concrete reference under the Spanish Structural Code: steel rebars, area per metre, concrete cover, anchorage and lap lengths, calculators and PDF reports.", "url": "https://appsavt.github.io/armatec/en/", "inLanguage": "en", "operatingSystem": "iOS 16, iPadOS 16, Android 7.0", "applicationCategory": "UtilitiesApplication", "downloadUrl": "https://apps.apple.com/app/id6839388531", "installUrl": "https://apps.apple.com/app/id6839388531", "image": "https://appsavt.github.io/armatec/img/icona.png", "screenshot": "https://appsavt.github.io/armatec/img/captures/en/01_home.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+</head>
+<body>
+<main>
+<p class="enrere"><a href="../../">← Apps</a></p>
+<nav><a href="../" hreflang="ca">Català</a><a href="../es/" hreflang="es">Español</a><a href="../en/" hreflang="en" aria-current="true">English</a></nav>
+
+<section>
+<header class="cap"><img src="../img/icona.png" width="72" height="72" alt="ArmaTec icon"><div><h1>ArmaTec<span class="lema">Reinforced concrete reference</span></h1><p class="meta">Android, iPhone and iPad</p></div></header>
+<div class="card">
+<p>A reinforced concrete handbook in your pocket: steel rebar catalogue, areas and spacing, concrete cover and anchorage according to the Spanish Structural Code (Código Estructural), and calculators for site work. Every result shows the formula, the input data and the code reference (article, table and BOE page).</p>
+<a class="boto" href="https://apps.apple.com/app/id6839388531">Download on the App Store</a> <span class="proxim">Android: coming soon to Google Play</span><details class="tester"><summary>I want to be a tester</summary><div class="passos"><p>ArmaTec is still in testing. If you have an Android phone, you can try it before anyone else:</p><ol><li>Go to the <a href="https://groups.google.com/g/armatec">testers group</a> (armatec@googlegroups.com) and tap “Join group”. Use the same Google account you have on your phone.</li><li>On your phone, <a href="https://play.google.com/apps/testing/com.alviltol.armatec">accept the testing invitation</a>.</li><li>Install ArmaTec from <a href="https://play.google.com/store/apps/details?id=com.alviltol.armatec">Google Play</a>. If you don't see it yet, wait a few minutes and try again.</li><li>Tell us what you think at <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a>. Thanks for helping!</li></ol><p class="nota">Google is currently reviewing the test. If a link doesn't work yet, please try again in a few days.</p></div></details>
+</div>
+
+<h2>Screenshots</h2>
+<div class="galeria"><figure><img src="../img/captures/en/01_home.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Main menu"><figcaption>Main menu</figcaption></figure><figure><img src="../img/captures/en/02_rebars.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Steel rebars"><figcaption>Steel rebars</figcaption></figure><figure><img src="../img/captures/en/03_covers.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Concrete cover"><figcaption>Concrete cover</figcaption></figure><figure><img src="../img/captures/en/04_official_tables.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Official tables"><figcaption>Official tables</figcaption></figure><figure><img src="../img/captures/en/05_anchorage.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Anchorage and laps"><figcaption>Anchorage and laps</figcaption></figure><figure><img src="../img/captures/en/06_bar_layout.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Bar layout"><figcaption>Bar layout</figcaption></figure><figure><img src="../img/captures/en/07_calculators.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Calculators"><figcaption>Calculators</figcaption></figure><figure><img src="../img/captures/en/08_search.jpg" width="300" height="652" loading="lazy" alt="ArmaTec screenshot: Search"><figcaption>Search</figcaption></figure></div>
+<p class="pistes">Swipe to see them all.</p>
+
+<h2>Steel rebars</h2>
+<div class="card">
+<p>A table of all diameters (Ø6 to Ø40) with area, perimeter, mass per metre and weight of 6 and 12 m bars, plus a sheet for each diameter with the formulas.</p>
+<div class="exemple"><b>Example</b>Ø12 bar:
+<div class="xifres"><div><small>Area</small><span>113.10 mm²</span></div><div><small>Perimeter</small><span>37.70 mm</span></div><div><small>Mass</small><span>0.888 kg/m</span></div><div><small>12 m bar</small><span>10.65 kg</span></div></div>
+<p class="nota">Theoretical values calculated with a density of 7,850 kg/m³ (CTE DB SE-A, 4.2).</p></div>
+</div>
+
+<h2>Areas and spacing</h2>
+<div class="card">
+<p>A double-entry table diameter × spacing (5 to 35 cm) with the steel area per metre width and the bars per metre. Tap a cell to see its details.</p>
+<div class="exemple"><b>Example</b>Ø12 at 15 cm:
+<div class="xifres"><div class="destacat"><small>Area per metre</small><span>7.54 cm²/m</span></div><div><small>Bars per metre</small><span>6.67</span></div></div>
+<p class="nota">As = A / s = 113.10 / 15 = 7.54 cm²/m</p></div>
+</div>
+
+<h2>Concrete cover</h2>
+<div class="card">
+<p>Choose the exposure class (X0, XC, XD, XS) and, if needed, freeze/thaw (XF), chemical attack (XA) and erosion (XM); the concrete type, strength, design working life (50 or 100 years), cement and execution control. The app gives the <b>minimum cover</b>, the <b>allowance Δc<sub>dev</sub></b> and the <b>nominal cover</b>, with the governing criterion and the source table highlighted.</p>
+<div class="exemple"><b>Example</b>External column exposed to frost
+<p class="sub">Input data</p><table class="dades entrada"><tr><td>Exposure classes</td><td class="val">XC4 + XF1</td></tr><tr><td>Concrete</td><td class="val">Reinforced · 25 ≤ fck &lt; 40 N/mm²</td></tr><tr><td>Working life</td><td class="val">50 years</td></tr><tr><td>Cement</td><td class="val">CEM I (XC4) · CEM III (XF1)</td></tr><tr><td>Execution control</td><td class="val">Cast in situ, intense level · Δc<sub>dev</sub> = 5 mm</td></tr></table>
+<p class="sub">Results</p>
+<div class="xifres"><div><small>c<sub>min</sub></small><span>25 mm</span><small>XF1 governs · table 44.3</small></div><div><small>Δc<sub>dev</sub></small><span>5 mm</span></div><div class="destacat"><small>c<sub>nom</sub></small><span>30 mm</span></div></div>
+<figure class="figdiag"><svg class="diag gran" viewBox="0 0 640 260" role="img" aria-label="Cover diagram: distance from the bar to the concrete face and make-up of the nominal cover.">
+<text class="eti" x="8" y="20">SECTION</text>
+<rect class="form" x="40" y="34" width="280" height="196" rx="6"/>
+<rect class="estrep" x="72" y="66" width="216" height="132" rx="10"/>
+<circle class="barra" cx="106" cy="166" r="19"/><circle class="barra" cx="254" cy="166" r="19"/>
+<line class="acc" x1="180" y1="198" x2="180" y2="230"/><line class="acc" x1="170" y1="198" x2="190" y2="198"/><line class="acc" x1="170" y1="230" x2="190" y2="230"/>
+<text class="acc-t" x="196" y="222">c<tspan class="idx" dy="4">nom</tspan><tspan dy="-4"> = 30 mm</tspan></text>
+<text class="eti" x="360" y="22">c<tspan class="idx" dy="3">nom</tspan><tspan dy="-3"> = c</tspan><tspan class="idx" dy="3">min</tspan><tspan dy="-3"> + Δc</tspan><tspan class="idx" dy="3">dev</tspan></text>
+<rect class="acc-f" x="360" y="70" width="200" height="34" rx="4"/><rect class="tou" x="560" y="70" width="40" height="34" rx="4"/>
+<text x="360" y="62">c<tspan class="idx" dy="4">min</tspan><tspan dy="-4"> = 25 mm</tspan></text><text x="600" y="62" text-anchor="end">Δc<tspan class="idx" dy="4">dev</tspan><tspan dy="-4"> = 5</tspan></text>
+<line class="base" x1="360" y1="124" x2="600" y2="124"/><line class="base" x1="360" y1="118" x2="360" y2="130"/><line class="base" x1="600" y1="118" x2="600" y2="130"/>
+<text class="acc-t" x="480" y="152" text-anchor="middle">c<tspan class="idx" dy="4">nom</tspan><tspan dy="-4"> = 30 mm</tspan></text>
+<text class="sec" x="480" y="182" text-anchor="middle">XC4: 20 mm · XF1: 25 mm</text>
+</svg></figure>
+<p class="nota">The nominal cover is the spacer size. With several classes, the most demanding value is used.</p></div>
+</div>
+
+<h2>Anchorage and laps</h2>
+<div class="card">
+<p>Basic anchorage length, net anchorage length and lap length according to section 49.5 of the Spanish Structural Code: diameter, steel, strength, position I or II, tension or compression, anchorage type, utilisation, dynamic effects, bundled bars and lapped percentage. It applies the text as corrected in the 2024 BOE (“≮”, not less than).</p>
+<div class="exemple"><b>Example</b>Ø16 bar, B 500 S, fck 25, position I, straight, 50 % lapped
+<ol class="proces"><li>m · Ø² = 1.5 · 16² = 384 mm</li><li>f<sub>yk</sub> · Ø / 20 = 500 · 16 / 20 = 400 mm → l<sub>b</sub> = 400 mm</li><li>l<sub>b,net</sub> = l<sub>b</sub> · β · A<sub>s</sub>/A<sub>s,prov</sub> = 400 mm (minimum 160 mm)</li><li>l<sub>s</sub> = α · l<sub>b,net</sub> = 1.8 · 400 = 720 mm</li></ol>
+<div class="xifres"><div><small>l<sub>b</sub></small><span>400 mm</span></div><div><small>Anchorage</small><span>400 mm</span></div><div class="destacat"><small>Lap l<sub>s</sub></small><span>720 mm</span></div></div>
+<figure class="figdiag"><svg class="diag gran" viewBox="0 0 640 165" role="img" aria-label="Lap diagram: two bars side by side along the lap length.">
+<text class="eti" x="8" y="20">LAP</text>
+<rect class="barra" x="40" y="62" width="380" height="14" rx="7"/>
+<rect class="barra2" x="220" y="82" width="380" height="14" rx="7"/>
+<line class="guia" x1="227" y1="40" x2="227" y2="110"/><line class="guia" x1="413" y1="40" x2="413" y2="110"/>
+<line class="acc" x1="227" y1="122" x2="413" y2="122"/><line class="acc" x1="227" y1="114" x2="227" y2="130"/><line class="acc" x1="413" y1="114" x2="413" y2="130"/>
+<text class="acc-t" x="320" y="156" text-anchor="middle">l<tspan class="idx" dy="4">s</tspan><tspan dy="-4"> = 720 mm</tspan></text>
+<text class="sec" x="320" y="48" text-anchor="middle">Ø16 · ≤ 4Ø</text>
+</svg></figure></div>
+</div>
+
+<h2>Calculators</h2>
+<div class="card">
+<ul><li><b>Total steel area</b> of n bars.</li><li><b>Bar equivalence</b>: how many bars of another diameter match or exceed the area.</li><li><b>Area per metre</b> for any spacing.</li><li><b>Reinforcement weight</b> by bar lines, with a summary by diameter.</li><li><b>Number of bars and spacing</b> within a width, with the minimum clear spacing check (art. 49.4.1).</li></ul>
+<p><b>New:</b> number of bars and spacing, bar equivalence and area per metre show the result <b>drawn to scale</b> with its main dimensions. In the equivalence, the initial and alternative bars are drawn at the same scale.</p>
+<div class="exemple"><b>Example</b>30 cm beam, c<sub>nom</sub> = 30 mm, Ø8 links, Ø16 bars at no more than 10 cm:
+<div class="xifres"><div class="destacat"><small>Bars</small><span>4 Ø16</span></div><div><small>Clear spacing</small><span>53.3 mm ✅</span></div><div><small>Minimum</small><span>25.0 mm</span></div></div>
+<figure class="figdiag"><svg class="diag gran" viewBox="0 0 640 365" role="img" aria-label="Beam section drawn to scale: stirrup, four Ø16 bars and dimensions of the width, the clear spacing and the centre-to-centre spacing.">
+<text class="eti" x="8" y="20">SECTION TO SCALE</text>
+<line class="acc" x1="80" y1="40" x2="560" y2="40"/><line class="acc" x1="74" y1="46" x2="86" y2="34"/><line class="acc" x1="554" y1="46" x2="566" y2="34"/>
+<text x="320" y="32" text-anchor="middle">b = 300 mm</text>
+<rect class="form" x="80" y="50" width="480" height="240"/>
+<rect class="estrep" x="134.4" y="104.4" width="371.2" height="131.2" rx="19.2" style="stroke-width:12.8"/>
+<circle class="barra2" cx="153.6" cy="216.4" r="12.8"/><circle class="barra2" cx="264.5" cy="216.4" r="12.8"/><circle class="barra2" cx="375.5" cy="216.4" r="12.8"/><circle class="barra2" cx="486.4" cy="216.4" r="12.8"/>
+<line class="guia" x1="153.6" y1="290" x2="153.6" y2="350"/><line class="guia" x1="264.5" y1="290" x2="264.5" y2="350"/><line class="guia" x1="166.4" y1="290" x2="166.4" y2="318"/><line class="guia" x1="251.7" y1="290" x2="251.7" y2="318"/>
+<line class="acc" x1="166.4" y1="312" x2="251.7" y2="312"/><line class="acc" x1="160.4" y1="318" x2="172.4" y2="306"/><line class="acc" x1="245.7" y1="318" x2="257.7" y2="306"/>
+<text x="266" y="319">e = 53.3 mm</text>
+<line class="acc" x1="153.6" y1="344" x2="264.5" y2="344"/><line class="acc" x1="147.6" y1="350" x2="159.6" y2="338"/><line class="acc" x1="258.5" y1="350" x2="270.5" y2="338"/>
+<text x="280" y="351">s = 69.3 mm</text>
+</svg></figure></div>
+</div>
+
+<div class="card">
+<div class="exemple"><b>Bar equivalence</b>4 Ø16 → Ø12: <b>8 Ø12</b> are needed (904.78 mm², +12.50 %). The alternative bars are rounded up, so the area is never below the initial one.
+<figure class="figdiag"><svg class="diag gran" viewBox="0 0 640 351" role="img" aria-label="Four Ø16 bars and eight Ø12 bars drawn at the same scale, with a less-than-or-equal sign between the two groups.">
+<text class="eti" x="8" y="20">EQUIVALENCE TO SCALE</text>
+<circle class="barra2" cx="115.5" cy="117.5" r="28.8"/>
+<circle class="barra2" cx="199.0" cy="117.5" r="28.8"/>
+<circle class="barra2" cx="115.5" cy="201.0" r="28.8"/>
+<circle class="barra2" cx="199.0" cy="201.0" r="28.8"/>
+<circle class="barra2" cx="393.4" cy="90.2" r="21.6"/>
+<circle class="barra2" cx="462.6" cy="90.2" r="21.6"/>
+<circle class="barra2" cx="531.7" cy="90.2" r="21.6"/>
+<circle class="barra2" cx="393.4" cy="159.3" r="21.6"/>
+<circle class="barra2" cx="462.6" cy="159.3" r="21.6"/>
+<circle class="barra2" cx="531.7" cy="159.3" r="21.6"/>
+<circle class="barra2" cx="393.4" cy="228.4" r="21.6"/>
+<circle class="barra2" cx="462.6" cy="228.4" r="21.6"/>
+<polyline class="acc" points="328.6,133.4 271.0,152.4 328.6,171.4" style="fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/>
+<line class="acc" x1="271.0" y1="185.2" x2="328.6" y2="185.2" style="stroke-width:6;stroke-linecap:round"/>
+<text x="157.3" y="314.6" text-anchor="middle">4 Ø16</text>
+<text class="sec" x="157.3" y="340.6" text-anchor="middle">804.25 mm²</text>
+<text x="462.6" y="314.6" text-anchor="middle">8 Ø12</text>
+<text class="sec" x="462.6" y="340.6" text-anchor="middle">904.78 mm²</text>
+</svg></figure></div>
+<div class="exemple"><b>Reinforcement weight</b>20 Ø16 bars of 6 m and 30 Ø8 bars of 2.5 m:
+<div class="xifres"><div><small>Ø16 · 120.00 m</small><span>189.40 kg</span></div><div><small>Ø8 · 75.00 m</small><span>29.59 kg</span></div><div class="destacat"><small>Total · 195.00 m</small><span>218.99 kg</span></div></div>
+<p class="nota">Theoretical weight with a density of 7,850 kg/m³. Lines are grouped by diameter.</p></div>
+<div class="exemple"><b>Area per metre</b>Any spacing, not only those in the table. Ø10 at 12.5 cm:
+<div class="xifres"><div><small>Area per metre</small><span>6.28 cm²/m</span></div><div class="destacat"><small>Bars per metre</small><span>8.00</span></div></div></div>
+</div>
+
+<h2>Official tables, search and PDF</h2>
+<div class="card">
+<p>The tables of the Spanish Structural Code can be viewed as published in the BOE, with the result row highlighted. Search finds diameters (Ø12), classes (XC3), tables (44.3) and concepts (lap, spacers…). Every calculation can be <b>exported to PDF</b> with the data, formulas, references and, where available, the scale drawing, to save or share it.</p>
+</div>
+
+<h2>Codes</h2>
+<div class="card">
+<ul><li>Spanish Structural Code (Código Estructural), Royal Decree 470/2021 (BOE-A-2021-13681), with the correction of errors BOE-A-2024-1989.</li><li>CTE DB SE-A Structural safety: Steel.</li></ul><p>All values have been transcribed from the official texts. ArmaTec is a reference tool: it does not replace structural design software and is not a complete structural verification.</p>
+</div>
+
+<h2>Features</h2>
+<div class="card"><ul class="carac"><li><b>iPhone and iPad</b> with iOS 16 or later. <b>Android</b> 7.0 or later (coming soon to Google Play).</li><li>Works <b>offline</b>, with no account needed.</li><li>In <b>Catalan, Spanish and English</b>; the language can be changed in the app itself.</li><li>Dark mode and large text; on iPhone and iPad, works with VoiceOver.</li><li>A4 <b>PDF</b> reports with selectable text and a QR code to download the app.</li></ul></div>
+
+<h2>What's new in version 1.1</h2>
+<div class="card"><ul class="carac"><li><b>Drawn to scale</b> results in “Number of bars and spacing”, “Bar equivalence”, “Areas and spacing” and “Steel area per metre”, also in the PDF report.</li><li>In the bar layout, the clear spacing is shown in red when it falls below the minimum.</li><li>Redesigned menus with larger, clearer illustrations.</li><li>Minor text improvements.</li></ul></div>
+
+<h2>Frequently asked questions</h2>
+<div class="card"><details class="faq"><summary>Where does the data come from?</summary><p>From the official texts: the Spanish Structural Code (Real Decreto 470/2021) with its 2024 corrections, and CTE DB SE-A. Every result states the article, table and BOE page so it can be checked.</p></details><details class="faq"><summary>Can I use the results in a project?</summary><p>ArmaTec is a reference tool. It does not replace structural design software or a complete verification: results must be reviewed by a qualified engineer, who takes responsibility for them.</p></details><details class="faq"><summary>Do I need an internet connection?</summary><p>No. All tables and calculations work offline; only the ads and the purchase to remove them need a connection.</p></details><details class="faq"><summary>I found a mistake or have a suggestion</summary><p>Write to us at <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a>. It helps a lot to know which calculation and which data you were using.</p></details></div>
+
+<h2>Free and purchases</h2>
+<div class="card">
+<p>The app is free, with a banner ad, and every feature is available without buying anything. A <b>one-time purchase</b> removes the ads; it is restored on any device with the same Google Play or Apple account.</p><p>Works offline. Available in Catalan, Spanish and English.</p>
+</div>
+
+<p class="peu"><a href="../privacitat.html#en">Privacy policy</a> · <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a></p>
+</section>
+</main>
+</body>
+</html>
