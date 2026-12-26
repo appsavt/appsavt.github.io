@@ -1,8 +1,8 @@
-<loc>https://appsavt.github.io/</loc>
-<loc>https://appsavt.github.io/armatec/</loc>
-<loc>https://appsavt.github.io/armatec/es/</loc>
-<loc>https://appsavt.github.io/armatec/en/</loc>
-<loc>https://appsavt.github.io/armatec/privacitat.html</loc>
-<loc>https://appsavt.github.io/perfiles/</loc>
-<loc>https://appsavt.github.io/perfiles/privacitat.html</loc>
-<loc>https://appsavt.github.io/privacitat.html</loc>
+https://appsavt.github.io/
+https://appsavt.github.io/armatec/
+https://appsavt.github.io/armatec/es/
+https://appsavt.github.io/armatec/en/
+https://appsavt.github.io/armatec/privacitat.html
+https://appsavt.github.io/perfiles/
+https://appsavt.github.io/perfiles/privacitat.html
+https://appsavt.github.io/privacitat.html
