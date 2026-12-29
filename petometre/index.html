@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petòmetre: el comptador de pets i rots de la família</title>
+<meta name="description" content="App gratuïta per a iPhone i iPad: compta els pets i els rots de la família, hi posa preu i diu què deu cadascú. Amb sons, giny i sincronització amb iCloud.">
+<style>
+:root{--fons:#F4F5F7;--sup:#FFFFFF;--text:#12161C;--sec:#5A6270;--accent:#1D5FA8;--suau:#EAF1FA;--vora:#E2E5EA}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fons:#0E1116;--sup:#171B22;--text:#E8EBF0;--sec:#9AA3B2;--accent:#6FA6E8;--suau:#1B2A3D;--vora:#2A303A}}
+:root[data-theme="dark"]{--fons:#0E1116;--sup:#171B22;--text:#E8EBF0;--sec:#9AA3B2;--accent:#6FA6E8;--suau:#1B2A3D;--vora:#2A303A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fons);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--sec);margin:32px 0 10px}
+p{margin:0 0 10px}
+p:last-child{margin-bottom:0}
+ul,ol{margin:0 0 10px;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--accent)}
+.card{background:var(--sup);border:1px solid var(--vora);border-radius:16px;padding:20px;margin-bottom:12px}
+.meta{color:var(--sec);font-size:14px;margin-bottom:20px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+nav a{padding:6px 12px;border-radius:999px;background:var(--suau);text-decoration:none;font-size:14px;font-weight:600}
+nav a[aria-current="true"]{background:var(--accent);color:#fff}
+section.llengua{margin-bottom:48px}
+.peu{color:var(--sec);font-size:13px;margin-top:32px}
+.tester{margin-top:12px}
+.tester>summary{list-style:none;cursor:pointer;display:inline-block;background:var(--accent);color:#fff;font-weight:600;padding:12px 20px;border-radius:12px}
+.tester>summary::-webkit-details-marker{display:none}
+.tester>summary::after{content:" ▾"}
+.tester[open]>summary::after{content:" ▴"}
+.tester .passos{margin-top:12px;padding:14px 16px;background:var(--suau);border-radius:12px}
+.tester .passos p{margin:0 0 8px}
+.tester ol{margin:0;padding-left:22px}
+.tester li{margin:6px 0}
+.tester .nota{margin:10px 0 0;font-size:13px;color:var(--sec)}
+.proxim{display:inline-block;background:var(--suau);color:var(--accent);font-weight:600;padding:12px 20px;border-radius:12px;margin-top:8px}
+.boto{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:12px;margin-top:8px}
+.exemple{background:var(--suau);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:15px}
+.exemple b:first-child{display:block;color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.xifres{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.xifres div{background:var(--sup);border:1px solid var(--vora);border-radius:10px;padding:8px 10px}
+.xifres small{display:block;color:var(--sec);font-size:12px}
+.xifres span{font-weight:700;font-variant-numeric:tabular-nums}
+.etq{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--suau);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px;text-transform:none;letter-spacing:0}
+.cap{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.cap img{border-radius:16px;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.cap .meta{margin:0}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--sec);text-align:center;margin-top:4px}
+img{max-width:100%;height:auto}
+.families{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.families img{display:block;margin:0 auto}
+.dibuix{background:#fff;border-radius:10px;padding:6px;display:block}
+.fitxa{display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:12px;align-items:center;margin-top:10px}
+.fitxa .xifres{margin-top:0}
+.solis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 14px}
+@media (max-width:420px){.fitxa{grid-template-columns:1fr}.fitxa .dibuix{max-width:160px;margin:0 auto}}
+.sub{font-weight:700;margin:16px 0 6px;color:var(--text)}
+table.dades{width:100%;border-collapse:collapse;background:var(--sup);border-radius:10px;overflow:hidden;font-size:14px}
+table.dades td,table.dades th{padding:6px 10px;border-top:1px solid var(--vora);text-align:left;vertical-align:top}
+table.dades tr.grup th{background:var(--fons);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--sec)}
+table.dades tr:first-child th,table.dades tr:first-child td{border-top:0}
+table.dades .sim{font-weight:700;white-space:nowrap;width:2.5em}
+table.dades .val{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+table.entrada .val{white-space:normal}
+ol.proces{background:var(--sup);border-radius:10px;padding:10px 12px 10px 32px;font-size:14px;margin:0}
+.xifres .destacat{background:var(--accent);border-color:var(--accent)}
+.xifres .destacat small,.xifres .destacat span{color:var(--sup)}
+.figdiag{background:var(--sup);border-radius:10px;padding:12px;margin-top:12px}
+svg.diag{display:block;width:100%;height:auto;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+svg.diag text{fill:var(--text)}
+svg.diag .eti{fill:var(--sec);font-size:13px;font-weight:700;letter-spacing:.04em}
+svg.diag .sec{fill:var(--sec);font-size:13px}
+svg.diag .idx{font-size:11px}
+svg.diag .acc-t{fill:var(--accent);font-weight:600}
+svg.diag .acc{stroke:var(--accent);stroke-width:2}
+svg.diag .acc-f{fill:var(--accent)}
+svg.diag .biga{fill:var(--text)}
+svg.diag .sup{fill:none;stroke:var(--text);stroke-width:2}
+svg.diag .rea{stroke:#C2410C;stroke-width:3}
+svg.diag .rea-f{fill:#C2410C}
+svg.diag .mom{fill:var(--accent);fill-opacity:.18;stroke:var(--accent);stroke-width:2}
+svg.diag .base{stroke:var(--text);stroke-width:2}
+svg.diag .guia{stroke:var(--sec);stroke-width:1;stroke-dasharray:4 4}
+svg.diag .def{fill:none;stroke:var(--accent);stroke-width:3}
+.nota{font-size:14px;color:var(--sec);margin-top:10px}
+.enrere{margin:0 0 16px;font-size:14px}.enrere a{text-decoration:none;font-weight:600}
+.peu a{white-space:nowrap}
+svg.diag .form{fill:var(--suau);stroke:var(--sec);stroke-width:1.5}
+svg.diag .estrep{fill:none;stroke:var(--text);stroke-width:2.5}
+svg.diag .barra{fill:var(--text)}
+svg.diag .barra2{fill:var(--accent)}
+svg.diag .tou{fill:var(--accent);fill-opacity:.35}
+svg.diag.gran text{font-size:22px}
+h1 .lema{display:block;font-size:17px;font-weight:600;color:var(--sec);margin-top:2px}
+.galeria{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.galeria figure{flex:0 0 auto;width:180px;margin:0;scroll-snap-align:start}
+.galeria img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--vora);background:var(--sup)}
+.galeria figcaption{font-size:13px;color:var(--sec);text-align:center;margin-top:6px}
+.pistes{font-size:13px;color:var(--sec);margin:4px 0 0}
+details.faq{border-top:1px solid var(--vora);padding:10px 0}
+details.faq:first-of-type{border-top:0;padding-top:0}
+details.faq summary{cursor:pointer;font-weight:600}
+details.faq p{margin:8px 0 0}
+ul.carac{margin:0;padding-left:20px}
+ul.carac li{margin:4px 0}
+svg.diag.gran .eti{font-size:17px}
+svg.diag.gran .sec{font-size:19px}
+svg.diag.gran .idx{font-size:15px}
+</style>
+<style>:root{--accent:#4B7F16;--suau:#FFF1C2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#A5D867;--suau:#33300F}nav a[aria-current="true"]{color:#12161C}}
+.proxim{display:inline-block;background:var(--suau);color:var(--accent);font-weight:600;padding:12px 20px;border-radius:12px}</style>
+<link rel="canonical" href="https://appsavt.github.io/petometre/">
+<link rel="alternate" hreflang="ca" href="https://appsavt.github.io/petometre/">
+<link rel="alternate" hreflang="es" href="https://appsavt.github.io/petometre/es/">
+<link rel="alternate" hreflang="en" href="https://appsavt.github.io/petometre/en/">
+<link rel="alternate" hreflang="x-default" href="https://appsavt.github.io/petometre/en/">
+<link rel="icon" href="img/icona.png">
+<link rel="apple-touch-icon" href="img/icona.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Petòmetre">
+<meta property="og:title" content="Petòmetre: el comptador de pets i rots de la família">
+<meta property="og:description" content="App gratuïta per a iPhone i iPad: compta els pets i els rots de la família, hi posa preu i diu què deu cadascú. Amb sons, giny i sincronització amb iCloud.">
+<meta property="og:url" content="https://appsavt.github.io/petometre/">
+<meta property="og:image" content="https://appsavt.github.io/petometre/img/icona.png">
+<meta property="og:locale" content="ca_ES">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<main>
+<p class="enrere"><a href="../#ca">← Apps</a></p>
+<nav><a href="./" hreflang="ca" aria-current="true">Català</a><a href="./es/" hreflang="es">Español</a><a href="./en/" hreflang="en">English</a></nav>
+
+<section>
+<header class="cap"><img src="img/icona.png" width="72" height="72" alt="Icona del Petòmetre"><div><h1>Petòmetre<span class="lema">El comptador familiar de pets i rots</span></h1><p class="meta">iPhone i iPad</p></div></header>
+<div class="card">
+<p>A casa teva algú se'n tira i ningú no diu mai res? El Petòmetre porta el compte dels pets i els rots de tota la família, hi posa preu i diu què deu cadascú.</p>
+<span class="proxim">Aviat a l'App Store</span>
+</div>
+
+<h2>Captures</h2>
+<div class="galeria"><figure><img src="img/captures/ca/01_inici.jpg" width="480" height="1043" loading="lazy" alt="Captura del Petòmetre: Pantalla principal"><figcaption>Pantalla principal</figcaption></figure><figure><img src="img/captures/ca/02_apuntar.jpg" width="480" height="1043" loading="lazy" alt="Captura del Petòmetre: Apuntar un pet"><figcaption>Apuntar un pet</figcaption></figure><figure><img src="img/captures/ca/03_pagar.jpg" width="480" height="1043" loading="lazy" alt="Captura del Petòmetre: Pagar"><figcaption>Pagar</figcaption></figure><figure><img src="img/captures/ca/04_familia.jpg" width="480" height="1043" loading="lazy" alt="Captura del Petòmetre: Compartir en família"><figcaption>Compartir en família</figcaption></figure><figure><img src="img/captures/ca/05_conceptes.jpg" width="480" height="1043" loading="lazy" alt="Captura del Petòmetre: Paraulotes i altres conceptes"><figcaption>Paraulotes i altres conceptes</figcaption></figure><figure><img src="img/captures/ca/06_giny.jpg" width="480" height="1043" loading="lazy" alt="Captura del Petòmetre: Giny"><figcaption>Giny</figcaption></figure></div>
+<p class="pistes">Llisca per veure-les totes.</p>
+
+<h2>Què fa</h2>
+<div class="card"><ul class="carac"><li>Un toc per apuntar cada pet o rot, amb sons i animacions, i un altre per desfer-ho.</li><li>Un preu per a cada cosa, en la moneda del teu país.</li><li>En pagar, el comptador torna a zero i el pagament queda a l'historial.</li><li>Tota la família al mateix marcador: cadascú apunta des del seu iPhone o iPad.</li><li>Paraulotes, mal humor o el que us inventeu.</li><li>Giny per apuntar-ho des de la pantalla d'inici.</li><li>En català, castellà i anglès.</li></ul></div>
+
+<h2>Ajuda</h2>
+<div class="card">
+<details class="faq"><summary>Com convido la família?</summary><p>A Configuració › Convidar la família, envia la invitació pel mitjà que vulguis. Cada persona ha de tenir l'app instal·lada i la sessió d'iCloud iniciada, obrir l'enllaç al seu mòbil i tocar «Unir-m'hi».</p></details>
+<details class="faq"><summary>He obert la invitació i no veig la família.</summary><p>Comprova que has convidat el telèfon o el correu que aquella persona fa servir al seu Apple ID, i que té connexió a internet. Després, que torni a obrir l'enllaç.</p></details>
+<details class="faq"><summary>Com trec un pet apuntat per error?</summary><p>Just després d'apuntar-lo, toca «Desfer». Més tard, mantén premut el «−» durant 2 segons.</p></details>
+<details class="faq"><summary>Com poso el giny?</summary><p>Mantén premuda la pantalla d'inici, toca Editar › Afegir un giny i busca Petòmetre.</p></details>
+<details class="faq"><summary>L'app cobra diners de veritat?</summary><p>No. Només porta els comptes; els diners us els doneu vosaltres.</p></details>
+<details class="faq"><summary>El giny o els canvis d'un altre mòbil triguen a sortir.</summary><p>iOS decideix quan entrega els avisos d'iCloud. En obrir l'app es posa al dia.</p></details>
+<details class="faq"><summary>Com canvio la moneda?</summary><p>A Configuració › Moneda. Els preus tornen als inicials de la moneda nova, sense convertir-los.</p></details>
+</div>
+
+<p class="peu">Dubtes o problemes? Escriu a <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a> · <a href="privacitat.html#ca">Política de privacitat</a></p>
+</section>
+</main>
+</body>
+</html>

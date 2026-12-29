@@ -3,6 +3,10 @@ https://appsavt.github.io/armatec/
 https://appsavt.github.io/armatec/es/
 https://appsavt.github.io/armatec/en/
 https://appsavt.github.io/armatec/privacitat.html
+https://appsavt.github.io/petometre/
+https://appsavt.github.io/petometre/es/
+https://appsavt.github.io/petometre/en/
+https://appsavt.github.io/petometre/privacitat.html
 https://appsavt.github.io/perfiles/
 https://appsavt.github.io/perfiles/privacitat.html
 https://appsavt.github.io/privacitat.html

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedómetro: el contador de pedos y eructos de la familia</title>
+<meta name="description" content="App gratuita para iPhone y iPad: cuenta los pedos y los eructos de la familia, les pone precio y dice cuánto debe cada uno. Con sonidos, widget y sincronización con iCloud.">
+<style>
+:root{--fons:#F4F5F7;--sup:#FFFFFF;--text:#12161C;--sec:#5A6270;--accent:#1D5FA8;--suau:#EAF1FA;--vora:#E2E5EA}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fons:#0E1116;--sup:#171B22;--text:#E8EBF0;--sec:#9AA3B2;--accent:#6FA6E8;--suau:#1B2A3D;--vora:#2A303A}}
+:root[data-theme="dark"]{--fons:#0E1116;--sup:#171B22;--text:#E8EBF0;--sec:#9AA3B2;--accent:#6FA6E8;--suau:#1B2A3D;--vora:#2A303A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fons);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--sec);margin:32px 0 10px}
+p{margin:0 0 10px}
+p:last-child{margin-bottom:0}
+ul,ol{margin:0 0 10px;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--accent)}
+.card{background:var(--sup);border:1px solid var(--vora);border-radius:16px;padding:20px;margin-bottom:12px}
+.meta{color:var(--sec);font-size:14px;margin-bottom:20px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+nav a{padding:6px 12px;border-radius:999px;background:var(--suau);text-decoration:none;font-size:14px;font-weight:600}
+nav a[aria-current="true"]{background:var(--accent);color:#fff}
+section.llengua{margin-bottom:48px}
+.peu{color:var(--sec);font-size:13px;margin-top:32px}
+.tester{margin-top:12px}
+.tester>summary{list-style:none;cursor:pointer;display:inline-block;background:var(--accent);color:#fff;font-weight:600;padding:12px 20px;border-radius:12px}
+.tester>summary::-webkit-details-marker{display:none}
+.tester>summary::after{content:" ▾"}
+.tester[open]>summary::after{content:" ▴"}
+.tester .passos{margin-top:12px;padding:14px 16px;background:var(--suau);border-radius:12px}
+.tester .passos p{margin:0 0 8px}
+.tester ol{margin:0;padding-left:22px}
+.tester li{margin:6px 0}
+.tester .nota{margin:10px 0 0;font-size:13px;color:var(--sec)}
+.proxim{display:inline-block;background:var(--suau);color:var(--accent);font-weight:600;padding:12px 20px;border-radius:12px;margin-top:8px}
+.boto{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:12px;margin-top:8px}
+.exemple{background:var(--suau);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:15px}
+.exemple b:first-child{display:block;color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.xifres{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.xifres div{background:var(--sup);border:1px solid var(--vora);border-radius:10px;padding:8px 10px}
+.xifres small{display:block;color:var(--sec);font-size:12px}
+.xifres span{font-weight:700;font-variant-numeric:tabular-nums}
+.etq{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--suau);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px;text-transform:none;letter-spacing:0}
+.cap{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.cap img{border-radius:16px;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.cap .meta{margin:0}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--sec);text-align:center;margin-top:4px}
+img{max-width:100%;height:auto}
+.families{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.families img{display:block;margin:0 auto}
+.dibuix{background:#fff;border-radius:10px;padding:6px;display:block}
+.fitxa{display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:12px;align-items:center;margin-top:10px}
+.fitxa .xifres{margin-top:0}
+.solis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 14px}
+@media (max-width:420px){.fitxa{grid-template-columns:1fr}.fitxa .dibuix{max-width:160px;margin:0 auto}}
+.sub{font-weight:700;margin:16px 0 6px;color:var(--text)}
+table.dades{width:100%;border-collapse:collapse;background:var(--sup);border-radius:10px;overflow:hidden;font-size:14px}
+table.dades td,table.dades th{padding:6px 10px;border-top:1px solid var(--vora);text-align:left;vertical-align:top}
+table.dades tr.grup th{background:var(--fons);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--sec)}
+table.dades tr:first-child th,table.dades tr:first-child td{border-top:0}
+table.dades .sim{font-weight:700;white-space:nowrap;width:2.5em}
+table.dades .val{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+table.entrada .val{white-space:normal}
+ol.proces{background:var(--sup);border-radius:10px;padding:10px 12px 10px 32px;font-size:14px;margin:0}
+.xifres .destacat{background:var(--accent);border-color:var(--accent)}
+.xifres .destacat small,.xifres .destacat span{color:var(--sup)}
+.figdiag{background:var(--sup);border-radius:10px;padding:12px;margin-top:12px}
+svg.diag{display:block;width:100%;height:auto;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+svg.diag text{fill:var(--text)}
+svg.diag .eti{fill:var(--sec);font-size:13px;font-weight:700;letter-spacing:.04em}
+svg.diag .sec{fill:var(--sec);font-size:13px}
+svg.diag .idx{font-size:11px}
+svg.diag .acc-t{fill:var(--accent);font-weight:600}
+svg.diag .acc{stroke:var(--accent);stroke-width:2}
+svg.diag .acc-f{fill:var(--accent)}
+svg.diag .biga{fill:var(--text)}
+svg.diag .sup{fill:none;stroke:var(--text);stroke-width:2}
+svg.diag .rea{stroke:#C2410C;stroke-width:3}
+svg.diag .rea-f{fill:#C2410C}
+svg.diag .mom{fill:var(--accent);fill-opacity:.18;stroke:var(--accent);stroke-width:2}
+svg.diag .base{stroke:var(--text);stroke-width:2}
+svg.diag .guia{stroke:var(--sec);stroke-width:1;stroke-dasharray:4 4}
+svg.diag .def{fill:none;stroke:var(--accent);stroke-width:3}
+.nota{font-size:14px;color:var(--sec);margin-top:10px}
+.enrere{margin:0 0 16px;font-size:14px}.enrere a{text-decoration:none;font-weight:600}
+.peu a{white-space:nowrap}
+svg.diag .form{fill:var(--suau);stroke:var(--sec);stroke-width:1.5}
+svg.diag .estrep{fill:none;stroke:var(--text);stroke-width:2.5}
+svg.diag .barra{fill:var(--text)}
+svg.diag .barra2{fill:var(--accent)}
+svg.diag .tou{fill:var(--accent);fill-opacity:.35}
+svg.diag.gran text{font-size:22px}
+h1 .lema{display:block;font-size:17px;font-weight:600;color:var(--sec);margin-top:2px}
+.galeria{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.galeria figure{flex:0 0 auto;width:180px;margin:0;scroll-snap-align:start}
+.galeria img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--vora);background:var(--sup)}
+.galeria figcaption{font-size:13px;color:var(--sec);text-align:center;margin-top:6px}
+.pistes{font-size:13px;color:var(--sec);margin:4px 0 0}
+details.faq{border-top:1px solid var(--vora);padding:10px 0}
+details.faq:first-of-type{border-top:0;padding-top:0}
+details.faq summary{cursor:pointer;font-weight:600}
+details.faq p{margin:8px 0 0}
+ul.carac{margin:0;padding-left:20px}
+ul.carac li{margin:4px 0}
+svg.diag.gran .eti{font-size:17px}
+svg.diag.gran .sec{font-size:19px}
+svg.diag.gran .idx{font-size:15px}
+</style>
+<style>:root{--accent:#4B7F16;--suau:#FFF1C2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#A5D867;--suau:#33300F}nav a[aria-current="true"]{color:#12161C}}
+.proxim{display:inline-block;background:var(--suau);color:var(--accent);font-weight:600;padding:12px 20px;border-radius:12px}</style>
+<link rel="canonical" href="https://appsavt.github.io/petometre/es/">
+<link rel="alternate" hreflang="ca" href="https://appsavt.github.io/petometre/">
+<link rel="alternate" hreflang="es" href="https://appsavt.github.io/petometre/es/">
+<link rel="alternate" hreflang="en" href="https://appsavt.github.io/petometre/en/">
+<link rel="alternate" hreflang="x-default" href="https://appsavt.github.io/petometre/en/">
+<link rel="icon" href="../img/icona.png">
+<link rel="apple-touch-icon" href="../img/icona.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pedómetro">
+<meta property="og:title" content="Pedómetro: el contador de pedos y eructos de la familia">
+<meta property="og:description" content="App gratuita para iPhone y iPad: cuenta los pedos y los eructos de la familia, les pone precio y dice cuánto debe cada uno. Con sonidos, widget y sincronización con iCloud.">
+<meta property="og:url" content="https://appsavt.github.io/petometre/es/">
+<meta property="og:image" content="https://appsavt.github.io/petometre/img/icona.png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<main>
+<p class="enrere"><a href="../../#es">← Apps</a></p>
+<nav><a href="../" hreflang="ca">Català</a><a href="../es/" hreflang="es" aria-current="true">Español</a><a href="../en/" hreflang="en">English</a></nav>
+
+<section>
+<header class="cap"><img src="../img/icona.png" width="72" height="72" alt="Icono de Pedómetro"><div><h1>Pedómetro<span class="lema">El contador familiar de pedos y eructos</span></h1><p class="meta">iPhone y iPad</p></div></header>
+<div class="card">
+<p>¿En tu casa alguien se los tira y nunca ha sido nadie? Pedómetro lleva la cuenta de los pedos y los eructos de toda la familia, les pone precio y dice cuánto debe cada uno. (No, no cuenta pasos.)</p>
+<span class="proxim">Próximamente en el App Store</span>
+</div>
+
+<h2>Capturas</h2>
+<div class="galeria"><figure><img src="../img/captures/es/01_inici.jpg" width="480" height="1043" loading="lazy" alt="Captura de Pedómetro: Pantalla principal"><figcaption>Pantalla principal</figcaption></figure><figure><img src="../img/captures/es/02_apuntar.jpg" width="480" height="1043" loading="lazy" alt="Captura de Pedómetro: Apuntar un pedo"><figcaption>Apuntar un pedo</figcaption></figure><figure><img src="../img/captures/es/03_pagar.jpg" width="480" height="1043" loading="lazy" alt="Captura de Pedómetro: Pagar"><figcaption>Pagar</figcaption></figure><figure><img src="../img/captures/es/04_familia.jpg" width="480" height="1043" loading="lazy" alt="Captura de Pedómetro: Compartir en familia"><figcaption>Compartir en familia</figcaption></figure><figure><img src="../img/captures/es/05_conceptes.jpg" width="480" height="1043" loading="lazy" alt="Captura de Pedómetro: Palabrotas y otros conceptos"><figcaption>Palabrotas y otros conceptos</figcaption></figure><figure><img src="../img/captures/es/06_giny.jpg" width="480" height="1043" loading="lazy" alt="Captura de Pedómetro: Widget"><figcaption>Widget</figcaption></figure></div>
+<p class="pistes">Desliza para verlas todas.</p>
+
+<h2>Qué hace</h2>
+<div class="card"><ul class="carac"><li>Un toque para apuntar cada pedo o eructo, con sonidos y animaciones, y otro para deshacerlo.</li><li>Un precio para cada cosa, en la moneda de tu país.</li><li>Al pagar, el contador vuelve a cero y el pago queda en el historial.</li><li>Toda la familia en el mismo marcador: cada uno apunta desde su iPhone o iPad.</li><li>Palabrotas, mal humor o lo que os inventéis.</li><li>Widget para apuntarlo desde la pantalla de inicio.</li><li>En castellano, catalán e inglés.</li></ul></div>
+
+<h2>Ayuda</h2>
+<div class="card">
+<details class="faq"><summary>¿Cómo invito a la familia?</summary><p>En Ajustes › Invitar a la familia, envía la invitación por el medio que quieras. Cada persona debe tener la app instalada y la sesión de iCloud iniciada, abrir el enlace en su móvil y tocar «Unirme».</p></details>
+<details class="faq"><summary>He abierto la invitación y no veo a la familia.</summary><p>Comprueba que has invitado al teléfono o al correo que esa persona usa en su Apple ID, y que tiene conexión a internet. Después, que vuelva a abrir el enlace.</p></details>
+<details class="faq"><summary>¿Cómo quito un pedo apuntado por error?</summary><p>Justo después de apuntarlo, toca «Deshacer». Más tarde, mantén pulsado el «−» durante 2 segundos.</p></details>
+<details class="faq"><summary>¿Cómo pongo el widget?</summary><p>Mantén pulsada la pantalla de inicio, toca Editar › Añadir widget y busca Pedómetro.</p></details>
+<details class="faq"><summary>¿La app cobra dinero real?</summary><p>No. Solo lleva las cuentas; el dinero os lo dais vosotros.</p></details>
+<details class="faq"><summary>El widget o los cambios de otro móvil tardan en salir.</summary><p>iOS decide cuándo entrega los avisos de iCloud. Al abrir la app se pone al día.</p></details>
+<details class="faq"><summary>¿Cómo cambio la moneda?</summary><p>En Ajustes › Moneda. Los precios vuelven a los iniciales de la moneda nueva, sin convertirlos.</p></details>
+</div>
+
+<p class="peu">¿Dudas o problemas? Escribe a <a href="mailto:appsavt@gmail.com">appsavt@gmail.com</a> · <a href="../privacitat.html#es">Política de privacidad</a></p>
+</section>
+</main>
+</body>
+</html>
